@@ -68,10 +68,11 @@ export const SITE_CONFIG = {
       ],
     },
     { id: "orientador", label: "Orientador", href: "#orientador" },
-    { id: "proceso", label: "Tu atención", href: "#proceso" },
+    { id: "proceso", label: "Proceso", href: "#proceso" },
     { id: "promociones", label: "Paquetes", href: "#promociones" },
-    { id: "staff", label: "Staff médico", href: "#staff" },
-    { id: "faq", label: "FAQ y sede", href: "#faq" },
+    { id: "staff", label: "Staff", href: "#staff" },
+    { id: "faq", label: "FAQ", href: "#faq" },
+    { id: "seguimiento", label: "Portal N3", href: "#seguimiento" },
   ],
 
   hero: {

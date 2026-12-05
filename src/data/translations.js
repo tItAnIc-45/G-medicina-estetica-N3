@@ -34,10 +34,11 @@ export const TRANSLATIONS = {
         inicio: "Inicio",
         tratamientos: "Tratamientos",
         orientador: "Orientador",
-        proceso: "Tu atención",
+        proceso: "Proceso",
         promociones: "Paquetes",
-        staff: "Staff médico",
-        faq: "FAQ y sede",
+        staff: "Staff",
+        faq: "FAQ",
+        seguimiento: "Portal N3",
       },
       treatmentDropdown: {
         Todas: "Todos los tratamientos",
@@ -230,113 +231,6 @@ export const TRANSLATIONS = {
       },
     },
 
-    advisor: {
-      eyebrow: "Interactive Advisor • Level 3",
-      title: "Service Advisor Quiz",
-      subtitle:
-        "Answer 3 quick questions to discover which referential protocol and package best match your priorities.",
-      disclaimerTitle: "Important clinical notice:",
-      disclaimerBody:
-        "This quiz is strictly an orientational service guide and does not constitute a medical diagnosis or prescription. Final clinical indication requires an in-person assessment by a licensed physician.",
-      stepLabel: "Step",
-      ofLabel: "of",
-      backBtn: "Back",
-      restartBtn: "Restart",
-      resultTitle: "Suggested referential guidance",
-      primaryMatchLabel: "Recommended primary treatment",
-      packageMatchLabel: "Suggested monthly package",
-      requestTreatmentBtn: "Request evaluation for this treatment",
-      requestPackageBtn: "Request this package (Demo)",
-      steps: [
-        {
-          id: "area",
-          question: "Which area would you like to prioritize?",
-          options: [
-            {
-              value: "facial",
-              label: "Face & skin",
-              hint: "Radiance, facial firmness, or balanced harmony",
-            },
-            {
-              value: "corporal",
-              label: "Body contour",
-              hint: "Skin toning and non-invasive sculpting",
-            },
-            {
-              value: "laser",
-              label: "Laser hair removal or resurfacing",
-              hint: "Medical light-based care for skin or hair",
-            },
-          ],
-        },
-        {
-          id: "goal",
-          question: "What is your main aesthetic goal?",
-          options: [
-            {
-              value: "luminosidad",
-              label: "Radiance & texture",
-              hint: "Even out skin tone, soften spots, or refine pores",
-            },
-            {
-              value: "firmeza",
-              label: "Firmness & rejuvenation",
-              hint: "Support elasticity and stimulate natural collagen",
-            },
-            {
-              value: "contorno",
-              label: "Sculpting or targeted contouring",
-              hint: "Define proportions or firm localized areas",
-            },
-            {
-              value: "depilacion",
-              label: "Progressive hair reduction",
-              hint: "Laser cycle with chilled contact cooling",
-            },
-          ],
-        },
-        {
-          id: "availability",
-          question: "Which schedule format do you prefer?",
-          options: [
-            {
-              value: "puntual",
-              label: "Single quick session",
-              hint: "Focused protocol with immediate return to daily life",
-            },
-            {
-              value: "progresivo",
-              label: "Progressive multi-session protocol",
-              hint: "Gradual enhancements with staged follow-up",
-            },
-            {
-              value: "paquete",
-              label: "Full evaluation + monthly package",
-              hint: "Combine medical assessment with a referential offer",
-            },
-          ],
-        },
-      ],
-      reasons: {
-        depilacion:
-          "Matches your goal of progressive, comfortable hair reduction using medical-grade contact-cooled laser technology.",
-        corporalFirmeza:
-          "Combines non-invasive focused energy ideal for progressive body firmness and skin texture goals without downtime.",
-        corporalContorno:
-          "Aligns with your body priority using controlled dermal heating to support firmness in targeted areas.",
-        laserLuminosidad:
-          "Delivers gentle light stimulation to refresh dull tone and radiance with fast return to daily routines.",
-        laserRenovacion:
-          "Precision fractional laser protocol focused on uneven texture, visible pores, and controlled resurfacing.",
-        facialLuminosidad:
-          "Controlled dermal renewal designed to unify tone, soften superficial dark spots, and restore radiance.",
-        facialContorno:
-          "Offers discreet structural support and subtle facial balance while preserving your natural expression.",
-        facialFirmeza:
-          "Gradually stimulates your own collagen to promote natural dermal firmness and skin quality.",
-      },
-    },
-
     process: {
       eyebrow: "Proceso clínico",
       title: "Tu atención en 3 pasos",
@@ -507,7 +401,148 @@ export const TRANSLATIONS = {
         treatmentLabel: "Tratamiento de interés:",
         dateLabel: "Fecha preferida:",
         slotLabel: "Franja horaria preferida:",
+        trackInPortalBtn: "Seguir solicitud en Portal N3",
         closeBtn: "Entendido",
+      },
+    },
+
+    portalN3: {
+      eyebrow: "Ecosistema Nivel 3 • Demostración Interactiva",
+      title: "Portal N3: Seguimiento y Gestión",
+      subtitle:
+        "Consulta el estado de tu solicitud en tiempo real local, prueba el panel simulado de recepción y revisa los recursos técnicos para un despliegue productivo.",
+      tabsAria: "Secciones del Portal N3",
+      tabs: {
+        tracker: "Rastreador de Solicitud",
+        staff: "Portal Staff / Recepción (Demo)",
+        architecture: "Recursos y Costos (Cliente Real)",
+      },
+      statuses: {
+        pending: "Pendiente de evaluación",
+        confirmed: "Confirmada",
+        reschedule: "Reprogramación sugerida",
+        completed: "Atendida",
+      },
+      staffStatusOptions: {
+        pending: "Pendiente",
+        confirmed: "Confirmada",
+        reschedule: "Reprogramar",
+        completed: "Atendida",
+      },
+      tracker: {
+        searchLabel: "Código de solicitud",
+        searchPlaceholder: "Ej. SOL-204819",
+        searchBtn: "Consultar",
+        quickLabel: "Códigos de demostración rápida:",
+        trySample1: "Probar SOL-204819",
+        trySample2: "Probar SOL-204905",
+        idleHint:
+          "Ingresa tu código SOL-XXXXXX o pulsa uno de los botones rápidos para revisar el estado referencial.",
+        notFoundTitle: "No encontramos ese código en el navegador actual",
+        notFoundBody:
+          "Verifica el formato SOL-XXXXXX o recuerda que en Modo Demo las nuevas solicitudes se guardan únicamente en este navegador.",
+        codeLabel: "Código:",
+        patientLabel: "Paciente:",
+        treatmentLabel: "Tratamiento / Paquete:",
+        dateLabel: "Fecha preferida:",
+        slotLabel: "Franja horaria:",
+        noteHeading: "Observación de recepción / staff",
+        noStaffNote:
+          "Solicitud registrada en cola de revisión. Recepción añadirá indicaciones cuando corresponda.",
+        rescheduleAlert:
+          "Recepción sugiere coordinar una nueva fecha o franja horaria por WhatsApp o teléfono.",
+        progressHeading: "Progreso de atención",
+        steps: [
+          "Solicitud recibida",
+          "Revisión de recepción",
+          "Fecha confirmada",
+          "Evaluación atendida",
+        ],
+        sampleDefaultNotes: {
+          "SOL-204819":
+            "Evaluación médica confirmada (dato de ejemplo). Acudir con el rostro limpio y sin maquillaje.",
+          "SOL-204905":
+            "Solicitud recibida (dato de ejemplo). Pendiente de validación de disponibilidad y fototipo.",
+        },
+      },
+      staff: {
+        gateTitle: "Panel simulado de Recepción y Staff Clínico",
+        gateDesc:
+          "Esta vista simula cómo el personal administrativo actualiza estados y notas de seguimiento. No utiliza contraseñas ni conecta con historias clínicas reales.",
+        activateBtn: "Activar vista Staff (Demo)",
+        activeBannerTitle: "Vista Staff / Recepción activa (Modo Demostración):",
+        activeBannerBody:
+          "Los cambios realizados aquí se guardan en este navegador y actualizan al instante el Rastreador del paciente.",
+        closeBtn: "Cerrar vista Staff",
+        kpis: {
+          total: "Total solicitudes",
+          pending: "Pendientes",
+          confirmed: "Confirmadas",
+        },
+        statusFieldLabel: "Estado de la solicitud",
+        noteFieldLabel: "Nota clínica / administrativa",
+        notePlaceholder:
+          "Ej. Confirmado con Dra. Vega; recordar acudir sin maquillaje.",
+        saveNoteBtn: "Guardar nota",
+        savedFeedback: "Actualizado",
+        viewTrackerBtn: "Ver en rastreador",
+      },
+      architecture: {
+        bannerTitle: "Guía transparente de transición a producción:",
+        bannerBody:
+          "Comparativa entre el entorno demostrativo actual (React + almacenamiento local + EmailJS) y una arquitectura clínica real escalable. Los rangos de inversión son referenciales de proveedores externos.",
+        columns: {
+          pillar: "Pilar técnico",
+          demo: "Entorno Demo Actual (N3)",
+          production: "Cliente Real (Producción)",
+          cost: "Costo referencial mensual",
+        },
+        pillars: [
+          {
+            id: "hosting",
+            name: "Alojamiento y CDN",
+            demo: "Build estático en Vercel / Netlify con HTTPS y cabeceras HTTP básicas.",
+            production:
+              "Hosting gestionado con CDN global, WAF, certificados SSL automáticos y copias de despliegue.",
+            cost: "US$ 0 – 25 / mes",
+          },
+          {
+            id: "database",
+            name: "Base de datos clínica y agendas",
+            demo: "Persistencia local en navegador (localStorage) con datos de ejemplo.",
+            production:
+              "Base de datos PostgreSQL gestionada con respaldo diario, bloqueo de cupos en tiempo real y auditoría.",
+            cost: "US$ 25 – 75 / mes",
+          },
+          {
+            id: "auth",
+            name: "Autenticación y control de roles",
+            demo: "Acceso Staff simulado en 1 clic sin credenciales reales.",
+            production:
+              "Autenticación MFA, sesiones JWT/HTTP-only y permisos RBAC (Recepción, Médico, Dirección).",
+            cost: "US$ 0 – 35 / mes",
+          },
+          {
+            id: "messaging",
+            name: "Correo transaccional / WhatsApp API",
+            demo: "EmailJS desde cliente con plantilla pública y enlace directo a WhatsApp.",
+            production:
+              "API transaccional backend (Resend/SES) + WhatsApp Business API oficial para recordatorios automáticos.",
+            cost: "US$ 20 – 80 / mes",
+          },
+          {
+            id: "security",
+            name: "Seguridad y Ley N.° 29733 (Perú)",
+            demo: "Minimización estricta: no captura historias clínicas ni fotos médicas.",
+            production:
+              "Cifrado TLS 1.3 en tránsito y AES-256 en reposo, registro RNPDP, consentimiento informado y flujo ARCO.",
+            cost: "US$ 30 – 90 / mes",
+          },
+        ],
+        totalTitle: "Estimación mensual referencial de infraestructura en la nube:",
+        totalRange: "US$ 75 – 305 / mes aprox.",
+        totalNote:
+          "Varía según volumen de pacientes, número de sedes, envíos de WhatsApp API y almacenamiento multimedia o clínico.",
       },
     },
 
@@ -570,6 +605,7 @@ export const TRANSLATIONS = {
         { label: "Staff médico", href: "#staff" },
         { label: "Preguntas frecuentes", href: "#faq" },
         { label: "Solicitud de evaluación (Demo)", href: "#evaluacion" },
+        { label: "Portal N3: Seguimiento", href: "#seguimiento" },
       ],
       bottomTitle:
         "Ahri Clinic N3 — Plantilla comercial Nivel 3 (Web Clínica Interactiva).",
@@ -618,10 +654,11 @@ export const TRANSLATIONS = {
         inicio: "Home",
         tratamientos: "Treatments",
         orientador: "Advisor",
-        proceso: "Your Care",
+        proceso: "Process",
         promociones: "Packages",
-        staff: "Medical Team",
-        faq: "FAQ & Location",
+        staff: "Staff",
+        faq: "FAQ",
+        seguimiento: "Portal N3",
       },
       treatmentDropdown: {
         Todas: "All Treatments",
@@ -1221,7 +1258,148 @@ export const TRANSLATIONS = {
         treatmentLabel: "Treatment of interest:",
         dateLabel: "Preferred date:",
         slotLabel: "Preferred time slot:",
+        trackInPortalBtn: "Track request in Portal N3",
         closeBtn: "Got it",
+      },
+    },
+
+    portalN3: {
+      eyebrow: "Level 3 Ecosystem • Interactive Demo",
+      title: "Portal N3: Tracking & Management",
+      subtitle:
+        "Check your local request status in real time, test the simulated reception dashboard, and review the technical resources for a live clinic deployment.",
+      tabsAria: "Portal N3 sections",
+      tabs: {
+        tracker: "Request Tracker",
+        staff: "Staff / Reception Portal (Demo)",
+        architecture: "Resources & Costs (Live Client)",
+      },
+      statuses: {
+        pending: "Pending review",
+        confirmed: "Confirmed",
+        reschedule: "Rescheduling suggested",
+        completed: "Completed",
+      },
+      staffStatusOptions: {
+        pending: "Pending",
+        confirmed: "Confirmed",
+        reschedule: "Reschedule",
+        completed: "Completed",
+      },
+      tracker: {
+        searchLabel: "Request code",
+        searchPlaceholder: "E.g. SOL-204819",
+        searchBtn: "Look up",
+        quickLabel: "Quick demo lookup:",
+        trySample1: "Try SOL-204819",
+        trySample2: "Try SOL-204905",
+        idleHint:
+          "Enter your SOL-XXXXXX code or click a quick demo button above to view its referential status.",
+        notFoundTitle: "Code not found in this browser",
+        notFoundBody:
+          "Please verify the SOL-XXXXXX format or note that in Demo Mode newly submitted requests are stored only in your current browser.",
+        codeLabel: "Code:",
+        patientLabel: "Patient:",
+        treatmentLabel: "Treatment / Package:",
+        dateLabel: "Preferred date:",
+        slotLabel: "Preferred time slot:",
+        noteHeading: "Reception / staff note",
+        noStaffNote:
+          "Request queued for review. Reception will add scheduling notes once reviewed.",
+        rescheduleAlert:
+          "Reception suggests coordinating an alternate date or time slot via WhatsApp or phone.",
+        progressHeading: "Care progress",
+        steps: [
+          "Request received",
+          "Reception review",
+          "Date confirmed",
+          "Visit completed",
+        ],
+        sampleDefaultNotes: {
+          "SOL-204819":
+            "Medical evaluation confirmed (sample data). Please arrive with clean, makeup-free skin.",
+          "SOL-204905":
+            "Request received (sample data). Pending availability check and skin phototype review.",
+        },
+      },
+      staff: {
+        gateTitle: "Simulated Reception & Clinical Staff Dashboard",
+        gateDesc:
+          "This view simulates how administrative staff update request statuses and follow-up notes. It requires no login and stores no real clinical histories.",
+        activateBtn: "Enable Staff View (Demo)",
+        activeBannerTitle: "Staff / Reception View active (Demonstration Mode):",
+        activeBannerBody:
+          "Updates saved here persist locally in your browser and immediately update the patient Request Tracker.",
+        closeBtn: "Exit Staff View",
+        kpis: {
+          total: "Total requests",
+          pending: "Pending",
+          confirmed: "Confirmed",
+        },
+        statusFieldLabel: "Request status",
+        noteFieldLabel: "Clinical / administrative note",
+        notePlaceholder:
+          "E.g. Confirmed with Dr. Vega; arrive with makeup-free skin.",
+        saveNoteBtn: "Save note",
+        savedFeedback: "Updated",
+        viewTrackerBtn: "View in tracker",
+      },
+      architecture: {
+        bannerTitle: "Transparent production readiness roadmap:",
+        bannerBody:
+          "Side-by-side comparison between the current Level 3 demo setup (React + local storage + EmailJS) and a scalable live clinical deployment. Monthly estimates reflect third-party cloud infrastructure.",
+        columns: {
+          pillar: "Technical pillar",
+          demo: "Current Demo Setup (N3)",
+          production: "Live Client (Production)",
+          cost: "Referential monthly cost",
+        },
+        pillars: [
+          {
+            id: "hosting",
+            name: "Hosting & CDN",
+            demo: "Static build on Vercel / Netlify with HTTPS and basic HTTP security headers.",
+            production:
+              "Managed hosting with global CDN, WAF protection, automated SSL, and atomic rollbacks.",
+            cost: "US$ 0 – 25 / mo",
+          },
+          {
+            id: "database",
+            name: "Clinical database & scheduling",
+            demo: "Browser-local persistence (localStorage) seeded with sample records.",
+            production:
+              "Managed PostgreSQL database with daily backups, real-time slot locking, and audit logs.",
+            cost: "US$ 25 – 75 / mo",
+          },
+          {
+            id: "auth",
+            name: "Authentication & role-based access",
+            demo: "One-click simulated Staff view with no live credentials.",
+            production:
+              "MFA login, HTTP-only session tokens, and strict RBAC roles (Reception, Physician, Admin).",
+            cost: "US$ 0 – 35 / mo",
+          },
+          {
+            id: "messaging",
+            name: "Transactional email / WhatsApp API",
+            demo: "Client-side EmailJS public template plus standard WhatsApp link.",
+            production:
+              "Server-side transactional email (Resend/SES) + official WhatsApp Business API reminders.",
+            cost: "US$ 20 – 80 / mo",
+          },
+          {
+            id: "security",
+            name: "Security & Law No. 29733 (Peru)",
+            demo: "Strict data minimization: no medical history or clinical photo uploads.",
+            production:
+              "TLS 1.3 in transit & AES-256 encryption at rest, RNPDP registration, consent logs, and ARCO workflow.",
+            cost: "US$ 30 – 90 / mo",
+          },
+        ],
+        totalTitle: "Estimated referential monthly cloud infrastructure:",
+        totalRange: "Approx. US$ 75 – 305 / month",
+        totalNote:
+          "Scales with patient volume, number of clinic branches, WhatsApp Business conversation volume, and encrypted record storage.",
       },
     },
 
@@ -1284,6 +1462,7 @@ export const TRANSLATIONS = {
         { label: "Medical team", href: "#staff" },
         { label: "Frequently asked questions", href: "#faq" },
         { label: "Request evaluation (Demo)", href: "#evaluacion" },
+        { label: "Portal N3: Tracking", href: "#seguimiento" },
       ],
       bottomTitle:
         "Ahri Clinic N3 — Level 3 Commercial Template (Interactive Clinical Web).",

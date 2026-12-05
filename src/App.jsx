@@ -6,6 +6,7 @@ import { EvaluationForm } from "@/sections/EvaluationForm";
 import { FaqLocation } from "@/sections/FaqLocation";
 import { Hero } from "@/sections/Hero";
 import { MedicalStaff } from "@/sections/MedicalStaff";
+import { PatientPortalN3 } from "@/sections/PatientPortalN3";
 import { ProcessSteps } from "@/sections/ProcessSteps";
 import { Promotions } from "@/sections/Promotions";
 import { ServiceAdvisor } from "@/sections/ServiceAdvisor";
@@ -75,6 +76,7 @@ export function App() {
           preselectedTreatment={preselectedTreatment}
           preselectionTrigger={preselectionTrigger}
         />
+        <PatientPortalN3 />
       </main>
 
       <Footer />

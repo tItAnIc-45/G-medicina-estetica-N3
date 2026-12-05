@@ -137,7 +137,7 @@ function resolveFieldError(errorCode, t) {
  */
 export function EvaluationForm({ preselectedTreatment, preselectionTrigger = 0 }) {
   const { t } = useLanguage();
-  const { addRequest } = useClinicN3();
+  const { addRequest, focusTrackerCode } = useClinicN3();
   const todayLocalISO = getTodayLocalISO();
 
   const [formData, setFormData] = useState({
@@ -365,6 +365,19 @@ export function EvaluationForm({ preselectedTreatment, preselectionTrigger = 0 }
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleTrackSubmittedRequest = () => {
+    if (!demoResult?.referenceCode) return;
+    const code = demoResult.referenceCode;
+    focusTrackerCode(code);
+    setDemoResult(null);
+    window.requestAnimationFrame(() => {
+      const portalSection = document.getElementById("seguimiento");
+      if (portalSection) {
+        portalSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
   };
 
   const errorCount = Object.keys(errors).length;
@@ -695,10 +708,17 @@ export function EvaluationForm({ preselectedTreatment, preselectionTrigger = 0 }
             </button>
             <button
               type="button"
-              className="btn btn--primary btn--sm"
+              className="btn btn--outline btn--sm"
               onClick={() => setDemoResult(null)}
             >
               {t.evaluationForm.successModal.closeBtn}
+            </button>
+            <button
+              type="button"
+              className="btn btn--primary btn--sm"
+              onClick={handleTrackSubmittedRequest}
+            >
+              {t.evaluationForm.successModal.trackInPortalBtn}
             </button>
           </>
         }

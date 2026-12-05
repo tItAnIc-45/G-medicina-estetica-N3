@@ -61,6 +61,7 @@ function loadRequests() {
 export function ClinicN3Provider({ children }) {
   const [favoriteIds, setFavoriteIds] = useState(loadFavorites);
   const [requests, setRequests] = useState(loadRequests);
+  const [trackedFocus, setTrackedFocus] = useState({ code: "", trigger: 0 });
 
   useEffect(() => {
     try {
@@ -130,6 +131,12 @@ export function ClinicN3Provider({ children }) {
     );
   }, []);
 
+  const focusTrackerCode = useCallback((code) => {
+    const normalized = String(code || "").trim().toUpperCase();
+    if (!normalized) return;
+    setTrackedFocus({ code: normalized, trigger: Date.now() });
+  }, []);
+
   return (
     <ClinicN3Context.Provider
       value={{
@@ -140,6 +147,8 @@ export function ClinicN3Provider({ children }) {
         requests,
         addRequest,
         updateRequestStatus,
+        trackedFocus,
+        focusTrackerCode,
       }}
     >
       {children}
