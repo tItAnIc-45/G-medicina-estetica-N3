@@ -650,6 +650,12 @@
 @media (min-width: 1024px) {
   .navbar__nav {
     display: flex;
+    gap: 0.9rem;
+  }
+
+  .navbar__link {
+    font-size: 0.88rem;
+    white-space: nowrap;
   }
 
   .navbar__cta {
@@ -663,6 +669,16 @@
   .floating-wa {
     right: 1.35rem;
     bottom: 1.35rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar__nav {
+    gap: 1.2rem;
+  }
+
+  .navbar__link {
+    font-size: 0.92rem;
   }
 }
 

@@ -1,17 +1,17 @@
 /**
- * Diccionario centralizado bilingüe (es / en) para Ahri Clinic (Nivel 2).
+ * Diccionario centralizado bilingüe (es / en) para Ahri Clinic N3 (Nivel 3).
  * Redacción clínica natural y profesional para medicina estética.
  */
 export const TRANSLATIONS = {
   es: {
     brand: {
-      name: "Ahri Clinic",
+      name: "Ahri Clinic N3",
       shortName: "Ahri Clinic",
       tagline: "Medicina Estética & Láser",
-      demoBadge: "Plantilla Demo • Nivel 2 Personalizable",
+      demoBadge: "Plantilla Demo • Nivel 3 Personalizable",
       demoRibbonNote: "Contenido y datos de ejemplo editables",
       demoNotice:
-        "Sitio de demostración comercial (Nivel 2). Los nombres, direcciones, teléfonos, precios y registros médicos mostrados son ficticios y deben reemplazarse antes de publicar.",
+        "Sitio de demostración comercial (Nivel 3). Los nombres, direcciones, teléfonos, precios y registros médicos mostrados son ficticios y deben reemplazarse antes de publicar.",
       dataDisclaimer: "Dato de ejemplo",
     },
 
@@ -33,6 +33,7 @@ export const TRANSLATIONS = {
       navItems: {
         inicio: "Inicio",
         tratamientos: "Tratamientos",
+        orientador: "Orientador",
         proceso: "Tu atención",
         promociones: "Paquetes",
         staff: "Staff médico",
@@ -94,8 +95,24 @@ export const TRANSLATIONS = {
       resetBtn: "Ver todos",
       emptyText:
         "No encontramos tratamientos que coincidan con tu búsqueda o filtros actuales.",
+      emptyFavoritesText:
+        "Aún no tienes tratamientos guardados en favoritos. Pulsa el corazón en cualquier tarjeta para compararlos.",
       emptyResetBtn: "Ver todos los tratamientos",
       detailsBtn: "Detalles",
+      favoritesFilterLabel: "Favoritos",
+      compareBtn: "Comparar favoritos",
+      addFavoriteAria: "Guardar en favoritos",
+      removeFavoriteAria: "Quitar de favoritos",
+      comparator: {
+        title: "Comparador de protocolos guardados",
+        clearBtn: "Vaciar favoritos",
+        emptyHint: "Guarda al menos 2 tratamientos para compararlos lado a lado.",
+        areaLabel: "Área",
+        goalLabel: "Objetivo",
+        durationLabel: "Duración referencial",
+        evalLabel: "Evaluación médica previa",
+        requestBtn: "Solicitar evaluación",
+      },
       modal: {
         closeBtn: "Cerrar",
         ctaBtn: "Solicitar evaluación (Demo)",
@@ -104,6 +121,220 @@ export const TRANSLATIONS = {
         careHeading: "Cuidados básicos orientativos",
       },
       items: {},
+    },
+
+    advisor: {
+      eyebrow: "Orientador interactivo • Nivel 3",
+      title: "Test orientador de servicios",
+      subtitle:
+        "Responde 3 preguntas breves para descubrir qué protocolo referencial y paquete se alinean mejor con lo que buscas.",
+      disclaimerTitle: "Aviso clínico importante:",
+      disclaimerBody:
+        "Este test es únicamente una herramienta orientativa de servicios y no constituye diagnóstico ni prescripción médica. La indicación final requiere evaluación presencial por un médico colegiado.",
+      stepLabel: "Paso",
+      ofLabel: "de",
+      backBtn: "Volver",
+      restartBtn: "Reiniciar",
+      resultTitle: "Orientación referencial sugerida",
+      primaryMatchLabel: "Tratamiento principal recomendado",
+      packageMatchLabel: "Paquete del mes sugerido",
+      requestTreatmentBtn: "Solicitar evaluación de este tratamiento",
+      requestPackageBtn: "Solicitar este paquete (Demo)",
+      steps: [
+        {
+          id: "area",
+          question: "¿Qué zona deseas priorizar?",
+          options: [
+            {
+              value: "facial",
+              label: "Rostro y piel",
+              hint: "Luminosidad, firmeza facial o equilibrio armónico",
+            },
+            {
+              value: "corporal",
+              label: "Contorno corporal",
+              hint: "Tonificación cutánea y modelado no invasivo",
+            },
+            {
+              value: "laser",
+              label: "Depilación o renovación láser",
+              hint: "Tecnología lumínica médica en piel o vello",
+            },
+          ],
+        },
+        {
+          id: "goal",
+          question: "¿Cuál es tu objetivo principal?",
+          options: [
+            {
+              value: "luminosidad",
+              label: "Luminosidad y textura",
+              hint: "Unificar tono, suavizar manchas o poros",
+            },
+            {
+              value: "firmeza",
+              label: "Firmeza y rejuvenecimiento",
+              hint: "Mejorar elasticidad y estimular colágeno propio",
+            },
+            {
+              value: "contorno",
+              label: "Modelado o reducción localizada",
+              hint: "Definir proporciones o tensar zonas específicas",
+            },
+            {
+              value: "depilacion",
+              label: "Reducción progresiva del vello",
+              hint: "Ciclo láser con cabezal refrigerado",
+            },
+          ],
+        },
+        {
+          id: "availability",
+          question: "¿Qué disponibilidad prefieres?",
+          options: [
+            {
+              value: "puntual",
+              label: "Sesión puntual rápida",
+              hint: "Protocolo breve con retorno inmediato a tu rutina",
+            },
+            {
+              value: "progresivo",
+              label: "Protocolo progresivo de varias sesiones",
+              hint: "Cambios graduales y seguimiento por etapas",
+            },
+            {
+              value: "paquete",
+              label: "Evaluación integral + paquete del mes",
+              hint: "Combinar valoración médica con oferta referencial",
+            },
+          ],
+        },
+      ],
+      reasons: {
+        depilacion:
+          "Encaja con tu búsqueda de reducción progresiva y segura del vello mediante tecnología láser médica con enfriamiento por contacto.",
+        corporalFirmeza:
+          "Combina energía focalizada no invasiva ideal para acompañar objetivos progresivos de firmeza y textura corporal sin incapacidad.",
+        corporalContorno:
+          "Se adapta a tu prioridad corporal mediante calor dérmico controlado para mejorar la firmeza en zonas localizadas.",
+        laserLuminosidad:
+          "Ofrece estimulación lumínica suave para revitalizar el tono y la luminosidad con rápida reincorporación diaria.",
+        laserRenovacion:
+          "Protocolo láser de precisión enfocado en textura irregular, poros y renovación cutánea controlada.",
+        facialLuminosidad:
+          "Renovación dérmica controlada orientada a emparejar el tono, atenuar manchas superficiales y aportar luminosidad.",
+        facialContorno:
+          "Brinda soporte y equilibrio sutil de proporciones faciales respetando tu expresión natural.",
+        facialFirmeza:
+          "Estimula de manera gradual tu propio colágeno para favorecer firmeza y calidad cutánea natural.",
+      },
+    },
+
+    advisor: {
+      eyebrow: "Interactive Advisor • Level 3",
+      title: "Service Advisor Quiz",
+      subtitle:
+        "Answer 3 quick questions to discover which referential protocol and package best match your priorities.",
+      disclaimerTitle: "Important clinical notice:",
+      disclaimerBody:
+        "This quiz is strictly an orientational service guide and does not constitute a medical diagnosis or prescription. Final clinical indication requires an in-person assessment by a licensed physician.",
+      stepLabel: "Step",
+      ofLabel: "of",
+      backBtn: "Back",
+      restartBtn: "Restart",
+      resultTitle: "Suggested referential guidance",
+      primaryMatchLabel: "Recommended primary treatment",
+      packageMatchLabel: "Suggested monthly package",
+      requestTreatmentBtn: "Request evaluation for this treatment",
+      requestPackageBtn: "Request this package (Demo)",
+      steps: [
+        {
+          id: "area",
+          question: "Which area would you like to prioritize?",
+          options: [
+            {
+              value: "facial",
+              label: "Face & skin",
+              hint: "Radiance, facial firmness, or balanced harmony",
+            },
+            {
+              value: "corporal",
+              label: "Body contour",
+              hint: "Skin toning and non-invasive sculpting",
+            },
+            {
+              value: "laser",
+              label: "Laser hair removal or resurfacing",
+              hint: "Medical light-based care for skin or hair",
+            },
+          ],
+        },
+        {
+          id: "goal",
+          question: "What is your main aesthetic goal?",
+          options: [
+            {
+              value: "luminosidad",
+              label: "Radiance & texture",
+              hint: "Even out skin tone, soften spots, or refine pores",
+            },
+            {
+              value: "firmeza",
+              label: "Firmness & rejuvenation",
+              hint: "Support elasticity and stimulate natural collagen",
+            },
+            {
+              value: "contorno",
+              label: "Sculpting or targeted contouring",
+              hint: "Define proportions or firm localized areas",
+            },
+            {
+              value: "depilacion",
+              label: "Progressive hair reduction",
+              hint: "Laser cycle with chilled contact cooling",
+            },
+          ],
+        },
+        {
+          id: "availability",
+          question: "Which schedule format do you prefer?",
+          options: [
+            {
+              value: "puntual",
+              label: "Single quick session",
+              hint: "Focused protocol with immediate return to daily life",
+            },
+            {
+              value: "progresivo",
+              label: "Progressive multi-session protocol",
+              hint: "Gradual enhancements with staged follow-up",
+            },
+            {
+              value: "paquete",
+              label: "Full evaluation + monthly package",
+              hint: "Combine medical assessment with a referential offer",
+            },
+          ],
+        },
+      ],
+      reasons: {
+        depilacion:
+          "Matches your goal of progressive, comfortable hair reduction using medical-grade contact-cooled laser technology.",
+        corporalFirmeza:
+          "Combines non-invasive focused energy ideal for progressive body firmness and skin texture goals without downtime.",
+        corporalContorno:
+          "Aligns with your body priority using controlled dermal heating to support firmness in targeted areas.",
+        laserLuminosidad:
+          "Delivers gentle light stimulation to refresh dull tone and radiance with fast return to daily routines.",
+        laserRenovacion:
+          "Precision fractional laser protocol focused on uneven texture, visible pores, and controlled resurfacing.",
+        facialLuminosidad:
+          "Controlled dermal renewal designed to unify tone, soften superficial dark spots, and restore radiance.",
+        facialContorno:
+          "Offers discreet structural support and subtle facial balance while preserving your natural expression.",
+        facialFirmeza:
+          "Gradually stimulates your own collagen to promote natural dermal firmness and skin quality.",
+      },
     },
 
     process: {
@@ -189,7 +420,7 @@ export const TRANSLATIONS = {
     },
 
     evaluationForm: {
-      eyebrow: "Modo Demostración • Nivel 2",
+      eyebrow: "Modo Demostración • Nivel 3",
       title: "Solicitar evaluación médica",
       subtitle:
         "Completa este formulario referencial para recibir una confirmación de seguimiento por correo. Por seguridad y cumplimiento de la Ley N.° 29733, no solicitamos historial clínico, alergias ni fotografías médicas por este medio.",
@@ -286,8 +517,8 @@ export const TRANSLATIONS = {
       closeBtn: "Entendido",
       sections: [
         {
-          heading: "1. Carácter demostrativo y envío de correo (Nivel 2)",
-          body: "Esta web corresponde a una plantilla promocional interactiva de Nivel 2 en Modo Demostración. Los datos mínimos ingresados en el formulario se transmiten mediante un servicio externo de correo (EmailJS) exclusivamente con fines de demostración y seguimiento informativo, sin almacenar historiales clínicos ni bases de datos médicas.",
+          heading: "1. Carácter demostrativo y envío de correo (Nivel 3)",
+          body: "Esta web corresponde a una plantilla clínica interactiva de Nivel 3 en Modo Demostración. Los datos mínimos ingresados en el formulario se transmiten mediante EmailJS y se registran localmente en tu navegador únicamente para demostración de seguimiento, sin almacenar historiales clínicos.",
         },
         {
           heading: "2. Finalidad prevista en implementación real (Ley N.° 29733)",
@@ -311,8 +542,8 @@ export const TRANSLATIONS = {
       closeBtn: "Entendido",
       sections: [
         {
-          heading: "1. Carácter demostrativo (Nivel 2)",
-          body: "Esta web corresponde a una plantilla promocional interactiva de Nivel 2 en Modo Demostración. Actualmente no registra, almacena ni tramita reclamos o quejas reales.",
+          heading: "1. Carácter demostrativo (Nivel 3)",
+          body: "Esta web corresponde a una plantilla clínica interactiva de Nivel 3 en Modo Demostración. Actualmente no registra, almacena ni tramita reclamos o quejas reales.",
         },
         {
           heading: "2. Implementación real en Perú (Ley N.° 29571)",
@@ -333,6 +564,7 @@ export const TRANSLATIONS = {
       navItems: [
         { label: "Inicio", href: "#inicio" },
         { label: "Catálogo de tratamientos", href: "#tratamientos" },
+        { label: "Orientador de servicios", href: "#orientador" },
         { label: "Tu atención en 3 pasos", href: "#proceso" },
         { label: "Paquetes referenciales", href: "#promociones" },
         { label: "Staff médico", href: "#staff" },
@@ -340,7 +572,7 @@ export const TRANSLATIONS = {
         { label: "Solicitud de evaluación (Demo)", href: "#evaluacion" },
       ],
       bottomTitle:
-        "Ahri Clinic — Plantilla comercial Nivel 2 (Web Promocional Interactiva).",
+        "Ahri Clinic N3 — Plantilla comercial Nivel 3 (Web Clínica Interactiva).",
       bottomNote:
         "Nota: No almacena historias clínicas ni confirma citas automáticamente.",
     },
@@ -357,13 +589,13 @@ export const TRANSLATIONS = {
 
   en: {
     brand: {
-      name: "Ahri Clinic",
+      name: "Ahri Clinic N3",
       shortName: "Ahri Clinic",
       tagline: "Aesthetic Medicine & Laser",
-      demoBadge: "Demo Template • Level 2 Customizable",
+      demoBadge: "Demo Template • Level 3 Customizable",
       demoRibbonNote: "Editable sample copy and placeholder data",
       demoNotice:
-        "Commercial demonstration website (Level 2). All names, addresses, phone numbers, pricing, and medical license numbers shown are fictional and must be replaced prior to launch.",
+        "Commercial demonstration website (Level 3). All names, addresses, phone numbers, pricing, and medical license numbers shown are fictional and must be replaced prior to launch.",
       dataDisclaimer: "Sample data",
     },
 
@@ -385,6 +617,7 @@ export const TRANSLATIONS = {
       navItems: {
         inicio: "Home",
         tratamientos: "Treatments",
+        orientador: "Advisor",
         proceso: "Your Care",
         promociones: "Packages",
         staff: "Medical Team",
@@ -446,8 +679,24 @@ export const TRANSLATIONS = {
       resetBtn: "Show all",
       emptyText:
         "No sample treatments match your current search or selected filters.",
+      emptyFavoritesText:
+        "You have no saved favorite treatments yet. Tap the heart icon on any card to compare protocols.",
       emptyResetBtn: "Show all treatments",
       detailsBtn: "Details",
+      favoritesFilterLabel: "Favorites",
+      compareBtn: "Compare favorites",
+      addFavoriteAria: "Save to favorites",
+      removeFavoriteAria: "Remove from favorites",
+      comparator: {
+        title: "Saved Protocol Comparison",
+        clearBtn: "Clear favorites",
+        emptyHint: "Save at least 2 treatments to compare them side by side.",
+        areaLabel: "Area",
+        goalLabel: "Goal",
+        durationLabel: "Referential duration",
+        evalLabel: "Prior medical evaluation",
+        requestBtn: "Request evaluation",
+      },
       modal: {
         closeBtn: "Close",
         ctaBtn: "Request Evaluation (Demo)",
@@ -571,6 +820,113 @@ export const TRANSLATIONS = {
       },
     },
 
+    advisor: {
+      eyebrow: "Interactive Advisor • Level 3",
+      title: "Service Advisor Quiz",
+      subtitle:
+        "Answer 3 quick questions to discover which referential protocol and package best match your priorities.",
+      disclaimerTitle: "Important clinical notice:",
+      disclaimerBody:
+        "This quiz is strictly an orientational service guide and does not constitute a medical diagnosis or prescription. Final clinical indication requires an in-person assessment by a licensed physician.",
+      stepLabel: "Step",
+      ofLabel: "of",
+      backBtn: "Back",
+      restartBtn: "Restart",
+      resultTitle: "Suggested referential guidance",
+      primaryMatchLabel: "Recommended primary treatment",
+      packageMatchLabel: "Suggested monthly package",
+      requestTreatmentBtn: "Request evaluation for this treatment",
+      requestPackageBtn: "Request this package (Demo)",
+      steps: [
+        {
+          id: "area",
+          question: "Which area would you like to prioritize?",
+          options: [
+            {
+              value: "facial",
+              label: "Face & skin",
+              hint: "Radiance, facial firmness, or balanced harmony",
+            },
+            {
+              value: "corporal",
+              label: "Body contour",
+              hint: "Skin toning and non-invasive sculpting",
+            },
+            {
+              value: "laser",
+              label: "Laser hair removal or resurfacing",
+              hint: "Medical light-based care for skin or hair",
+            },
+          ],
+        },
+        {
+          id: "goal",
+          question: "What is your main aesthetic goal?",
+          options: [
+            {
+              value: "luminosidad",
+              label: "Radiance & texture",
+              hint: "Even out skin tone, soften spots, or refine pores",
+            },
+            {
+              value: "firmeza",
+              label: "Firmness & rejuvenation",
+              hint: "Support elasticity and stimulate natural collagen",
+            },
+            {
+              value: "contorno",
+              label: "Sculpting or targeted contouring",
+              hint: "Define proportions or firm localized areas",
+            },
+            {
+              value: "depilacion",
+              label: "Progressive hair reduction",
+              hint: "Laser cycle with chilled contact cooling",
+            },
+          ],
+        },
+        {
+          id: "availability",
+          question: "Which schedule format do you prefer?",
+          options: [
+            {
+              value: "puntual",
+              label: "Single quick session",
+              hint: "Focused protocol with immediate return to daily life",
+            },
+            {
+              value: "progresivo",
+              label: "Progressive multi-session protocol",
+              hint: "Gradual enhancements with staged follow-up",
+            },
+            {
+              value: "paquete",
+              label: "Full evaluation + monthly package",
+              hint: "Combine medical assessment with a referential offer",
+            },
+          ],
+        },
+      ],
+      reasons: {
+        depilacion:
+          "Matches your goal of progressive, comfortable hair reduction using medical-grade contact-cooled laser technology.",
+        corporalFirmeza:
+          "Combines non-invasive focused energy ideal for progressive body firmness and skin texture goals without downtime.",
+        corporalContorno:
+          "Aligns with your body priority using controlled dermal heating to support firmness in targeted areas.",
+        laserLuminosidad:
+          "Delivers gentle light stimulation to refresh dull tone and radiance with fast return to daily routines.",
+        laserRenovacion:
+          "Precision fractional laser protocol focused on uneven texture, visible pores, and controlled resurfacing.",
+        facialLuminosidad:
+          "Controlled dermal renewal designed to unify tone, soften superficial dark spots, and restore radiance.",
+        facialContorno:
+          "Offers discreet structural support and subtle facial balance while preserving your natural expression.",
+        facialFirmeza:
+          "Gradually stimulates your own collagen to promote natural dermal firmness and skin quality.",
+      },
+    },
+
     process: {
       eyebrow: "Clinical workflow",
       title: "Your care in 3 steps",
@@ -661,7 +1017,7 @@ export const TRANSLATIONS = {
           cmp: "CMP 00000 • Sample data",
           focus: "Laser protocols for pigmentation, texture, and diverse phototypes",
           profile: {
-            bio: "Fictional demonstration profile designed to display verifiable medical credentials in a Level 2 clinic site.",
+            bio: "Fictional demonstration profile designed to display verifiable medical credentials in a Level 3 clinic site.",
             training:
               "Doctor of Medicine • Referential Specialization in Medical Laser Platforms (Sample).",
             approach:
@@ -743,7 +1099,7 @@ export const TRANSLATIONS = {
           question:
             "Does submitting this web form automatically confirm an appointment?",
           answer:
-            "No. This template runs in Demonstration Mode (Level 2): it sends an informational follow-up notification via EmailJS, without storing clinical databases or booking real-time calendar slots.",
+            "No. This template runs in Demonstration Mode (Level 3): it sends an informational follow-up notification via EmailJS and stores the tracking code locally in your browser without booking real medical appointments.",
         },
         {
           id: "datos-sensibles",
@@ -776,7 +1132,7 @@ export const TRANSLATIONS = {
     },
 
     evaluationForm: {
-      eyebrow: "Demo Mode • Level 2",
+      eyebrow: "Demo Mode • Level 3",
       title: "Request a medical evaluation",
       subtitle:
         "Complete this referential form to receive an email follow-up confirmation. To protect your privacy under Law No. 29733, we never request medical history, allergies, or clinical photos here.",
@@ -875,8 +1231,8 @@ export const TRANSLATIONS = {
       closeBtn: "Got it",
       sections: [
         {
-          heading: "1. Demonstration scope and email transmission (Level 2)",
-          body: "This website is an interactive Level 2 promotional template running in Demonstration Mode. Minimal contact details submitted through the form are transmitted via an external email service (EmailJS) solely for demonstration and follow-up purposes, without storing clinical records or medical databases.",
+          heading: "1. Demonstration scope and email transmission (Level 3)",
+          body: "This website is an interactive Level 3 clinical template running in Demonstration Mode. Minimal contact details submitted through the form are transmitted via EmailJS and stored locally in your browser solely for tracking demonstration, without storing clinical records.",
         },
         {
           heading: "2. Intended purpose in live deployment (Law No. 29733)",
@@ -900,8 +1256,8 @@ export const TRANSLATIONS = {
       closeBtn: "Got it",
       sections: [
         {
-          heading: "1. Demonstration notice (Level 2)",
-          body: "This website is an interactive Level 2 promotional template running in Demonstration Mode. It currently does not register, store, or process real complaints or claims.",
+          heading: "1. Demonstration notice (Level 3)",
+          body: "This website is an interactive Level 3 clinical template running in Demonstration Mode. It currently does not register, store, or process real complaints or claims.",
         },
         {
           heading: "2. Live deployment in Peru (Law No. 29571)",
@@ -922,6 +1278,7 @@ export const TRANSLATIONS = {
       navItems: [
         { label: "Home", href: "#inicio" },
         { label: "Treatment catalog", href: "#tratamientos" },
+        { label: "Service advisor", href: "#orientador" },
         { label: "Your care in 3 steps", href: "#proceso" },
         { label: "Referential packages", href: "#promociones" },
         { label: "Medical team", href: "#staff" },
@@ -929,7 +1286,7 @@ export const TRANSLATIONS = {
         { label: "Request evaluation (Demo)", href: "#evaluacion" },
       ],
       bottomTitle:
-        "Ahri Clinic — Level 2 Commercial Template (Interactive Promotional Web).",
+        "Ahri Clinic N3 — Level 3 Commercial Template (Interactive Clinical Web).",
       bottomNote:
         "Note: Does not store clinical histories or automatically confirm appointments.",
     },

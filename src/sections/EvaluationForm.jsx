@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, Info, ShieldAlert, Sparkles } from "lucide-react";
 import { Modal } from "@/components/Modal";
+import { useClinicN3 } from "@/context/useClinicN3";
 import { useLanguage } from "@/context/useLanguage";
 import { PROMOTIONS, TREATMENTS } from "@/data/treatments";
 import { enviarSolicitudEvaluacion } from "@/services/emailService";
@@ -136,6 +137,7 @@ function resolveFieldError(errorCode, t) {
  */
 export function EvaluationForm({ preselectedTreatment, preselectionTrigger = 0 }) {
   const { t } = useLanguage();
+  const { addRequest } = useClinicN3();
   const todayLocalISO = getTodayLocalISO();
 
   const [formData, setFormData] = useState({
@@ -337,6 +339,16 @@ export function EvaluationForm({ preselectedTreatment, preselectionTrigger = 0 }
         ...formData,
         treatment: treatmentLabel,
         timeSlot: combinedTimeSlot,
+      });
+      addRequest({
+        code: referenceCode,
+        fullName: formData.fullName.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim(),
+        treatment: treatmentLabel,
+        preferredDate: formattedDate,
+        timeSlot: slotLabel,
+        status: "pending",
       });
       setDemoResult({
         referenceCode,

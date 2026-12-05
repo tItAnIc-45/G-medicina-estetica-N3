@@ -1,15 +1,15 @@
 /**
- * Configuración centralizada de la plantilla (Nivel 2 - Web Promocional Interactiva).
+ * Configuración centralizada de la plantilla (Nivel 3 - Web Clínica Interactiva).
  * Edita este archivo para personalizar marca, datos de ejemplo, horarios y textos legales.
  */
 export const SITE_CONFIG = {
   brand: {
-    name: "Ahri Clinic",
+    name: "Ahri Clinic N3",
     shortName: "Ahri Clinic",
     tagline: "Medicina Estética & Láser",
-    demoBadge: "Plantilla Demo • Nivel 2 Personalizable",
+    demoBadge: "Plantilla Demo • Nivel 3 Personalizable",
     demoNotice:
-      "Sitio de demostración comercial (Nivel 2). Los nombres, direcciones, teléfonos, precios y registros médicos mostrados son ficticios y deben reemplazarse antes de publicar.",
+      "Sitio de demostración comercial (Nivel 3). Los nombres, direcciones, teléfonos, precios y registros médicos mostrados son ficticios y deben reemplazarse antes de publicar.",
   },
 
   contact: {
@@ -67,6 +67,7 @@ export const SITE_CONFIG = {
         { label: "Tecnología Láser", href: "#tratamientos", categoryFilter: "Láser" },
       ],
     },
+    { id: "orientador", label: "Orientador", href: "#orientador" },
     { id: "proceso", label: "Tu atención", href: "#proceso" },
     { id: "promociones", label: "Paquetes", href: "#promociones" },
     { id: "staff", label: "Staff médico", href: "#staff" },
@@ -125,8 +126,8 @@ export const SITE_CONFIG = {
     updatedLabel: "Texto modelo referencial — Personalizar con razón social real",
     sections: [
       {
-        heading: "1. Carácter demostrativo y envío de correo (Nivel 2)",
-        body: "Esta web corresponde a una plantilla promocional interactiva de Nivel 2 en Modo Demostración. Los datos mínimos ingresados en el formulario se transmiten mediante un servicio externo de correo (EmailJS) exclusivamente con fines de demostración y seguimiento informativo, sin almacenar historiales clínicos ni bases de datos médicas.",
+        heading: "1. Carácter demostrativo y envío de correo (Nivel 3)",
+        body: "Esta web corresponde a una plantilla clínica interactiva de Nivel 3 en Modo Demostración. Los datos mínimos ingresados en el formulario se transmiten mediante EmailJS y se registran localmente en tu navegador únicamente para demostración de seguimiento, sin almacenar historiales clínicos.",
       },
       {
         heading: "2. Finalidad prevista en implementación real (Ley N.° 29733)",
@@ -149,8 +150,8 @@ export const SITE_CONFIG = {
     badge: "Ley N.° 29571 — Código de Protección y Defensa del Consumidor",
     sections: [
       {
-        heading: "1. Carácter demostrativo (Nivel 2)",
-        body: "Esta web corresponde a una plantilla promocional interactiva de Nivel 2 en Modo Demostración. Actualmente no registra, almacena ni tramita reclamos o quejas reales.",
+        heading: "1. Carácter demostrativo (Nivel 3)",
+        body: "Esta web corresponde a una plantilla clínica interactiva de Nivel 3 en Modo Demostración. Actualmente no registra, almacena ni tramita reclamos o quejas reales.",
       },
       {
         heading: "2. Implementación real en Perú (Ley N.° 29571)",

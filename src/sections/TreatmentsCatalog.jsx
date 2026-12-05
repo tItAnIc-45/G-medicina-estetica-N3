@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Clock, Eye, Search, Sparkles, X } from "lucide-react";
+import { Clock, Eye, Heart, Scale, Search, Sparkles, X } from "lucide-react";
 import { Modal } from "@/components/Modal";
+import { useClinicN3 } from "@/context/useClinicN3";
 import { useLanguage } from "@/context/useLanguage";
 import {
   AESTHETIC_OBJECTIVES,
@@ -32,7 +33,7 @@ function localizeTreatment(item, t) {
 }
 
 /**
- * Catálogo filtrable por clave estable de categoría/objetivo y buscador normalizado bilingüe.
+ * Catálogo filtrable por categoría/objetivo/favoritos, buscador bilingüe y comparador N3.
  */
 export function TreatmentsCatalog({
   selectedCategory,
@@ -42,9 +43,13 @@ export function TreatmentsCatalog({
   onRequestEvaluation,
 }) {
   const { t } = useLanguage();
+  const { favoriteIds, toggleFavorite, isFavorite, clearFavorites } = useClinicN3();
+
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [activeTreatmentId, setActiveTreatmentId] = useState(null);
+  const [comparatorOpen, setComparatorOpen] = useState(false);
 
   const hideSearchIcon = isSearchFocused || searchQuery.length > 0;
   const normalizedQuery = normalizeText(searchQuery);
@@ -63,6 +68,7 @@ export function TreatmentsCatalog({
       selectedCategory === "Todas" || item.category === selectedCategory;
     const matchObjective =
       selectedObjective === "Todos" || item.objective === selectedObjective;
+    const matchFavorites = !showFavoritesOnly || isFavorite(item.id);
     const matchSearch =
       normalizedQuery === "" ||
       [
@@ -73,9 +79,10 @@ export function TreatmentsCatalog({
         item.details?.basicCare,
       ].some((field) => normalizeText(field).includes(normalizedQuery));
 
-    return matchCategory && matchObjective && matchSearch;
+    return matchCategory && matchObjective && matchFavorites && matchSearch;
   });
 
+  const favoriteTreatments = localizedTreatments.filter((item) => isFavorite(item.id));
   const activeTreatment = activeTreatmentId
     ? localizedTreatments.find((item) => item.id === activeTreatmentId) || null
     : null;
@@ -83,12 +90,14 @@ export function TreatmentsCatalog({
   const handleResetFilters = () => {
     onSelectCategory("Todas");
     onSelectObjective("Todos");
+    setShowFavoritesOnly(false);
     setSearchQuery("");
   };
 
   const hasActiveFilter =
     selectedCategory !== "Todas" ||
     selectedObjective !== "Todos" ||
+    showFavoritesOnly ||
     normalizedQuery.length > 0;
 
   return (
@@ -186,6 +195,37 @@ export function TreatmentsCatalog({
               ))}
             </div>
           </div>
+
+          <div className="favorites-toolbar">
+            <button
+              type="button"
+              className={`filter-pill favorites-pill ${
+                showFavoritesOnly ? "filter-pill--active" : ""
+              }`}
+              aria-pressed={showFavoritesOnly}
+              onClick={() => setShowFavoritesOnly((prev) => !prev)}
+            >
+              <Heart
+                size={14}
+                fill={showFavoritesOnly || favoriteIds.length > 0 ? "currentColor" : "none"}
+                aria-hidden="true"
+              />
+              <span>
+                {t.treatments.favoritesFilterLabel} ({favoriteIds.length})
+              </span>
+            </button>
+
+            {favoriteIds.length >= 2 ? (
+              <button
+                type="button"
+                className="btn btn--outline btn--sm"
+                onClick={() => setComparatorOpen(true)}
+              >
+                <Scale size={14} aria-hidden="true" />
+                {t.treatments.compareBtn}
+              </button>
+            ) : null}
+          </div>
         </div>
 
         <div id="lista-tratamientos" className="treatments-results">
@@ -202,6 +242,7 @@ export function TreatmentsCatalog({
               {selectedObjective !== "Todos"
                 ? ` • ${t.treatments.objectives[selectedObjective] || selectedObjective}`
                 : ""}
+              {showFavoritesOnly ? ` • ${t.treatments.favoritesFilterLabel}` : ""}
               {searchQuery.trim() ? ` • "${searchQuery.trim()}"` : ""}
             </span>
 
@@ -218,7 +259,11 @@ export function TreatmentsCatalog({
 
           {filteredTreatments.length === 0 ? (
             <div className="empty-state">
-              <p>{t.treatments.emptyText}</p>
+              <p>
+                {showFavoritesOnly && favoriteIds.length === 0
+                  ? t.treatments.emptyFavoritesText
+                  : t.treatments.emptyText}
+              </p>
               <button
                 type="button"
                 className="btn btn--outline btn--sm"
@@ -229,48 +274,78 @@ export function TreatmentsCatalog({
             </div>
           ) : (
             <div className="treatments-grid">
-              {filteredTreatments.map((item) => (
-                <article key={item.id} className="treatment-card">
-                  <div className="treatment-card__media">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="treatment-card__img"
-                      width="640"
-                      height="420"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-
-                  <div className="treatment-card__body">
-                    <div className="treatment-card__meta">
-                      <span className="badge badge--sage">{item.categoryLabel}</span>
-                      <span className="badge treatment-card__badge-objective">
-                        {item.objectiveLabel}
-                      </span>
+              {filteredTreatments.map((item) => {
+                const favorite = isFavorite(item.id);
+                return (
+                  <article key={item.id} className="treatment-card">
+                    <div className="treatment-card__media">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="treatment-card__img"
+                        width="640"
+                        height="420"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
 
-                    <h3 className="treatment-card__title">{item.title}</h3>
-                    <p className="treatment-card__summary">{item.summary}</p>
+                    <div className="treatment-card__body">
+                      <div className="treatment-card__header-row">
+                        <div className="treatment-card__meta">
+                          <span className="badge badge--sage">{item.categoryLabel}</span>
+                          <span className="badge treatment-card__badge-objective">
+                            {item.objectiveLabel}
+                          </span>
+                        </div>
 
-                    <div className="treatment-card__footer">
-                      <span className="treatment-card__duration">
-                        <Clock size={14} aria-hidden="true" />
-                        {item.duration}
-                      </span>
-                      <button
-                        type="button"
-                        className="btn btn--outline btn--sm"
-                        onClick={() => setActiveTreatmentId(item.id)}
-                      >
-                        <Eye size={14} aria-hidden="true" />
-                        {t.treatments.detailsBtn}
-                      </button>
+                        <button
+                          type="button"
+                          className={`favorite-btn ${
+                            favorite ? "favorite-btn--active" : ""
+                          }`}
+                          aria-pressed={favorite}
+                          aria-label={
+                            favorite
+                              ? `${t.treatments.removeFavoriteAria}: ${item.title}`
+                              : `${t.treatments.addFavoriteAria}: ${item.title}`
+                          }
+                          title={
+                            favorite
+                              ? t.treatments.removeFavoriteAria
+                              : t.treatments.addFavoriteAria
+                          }
+                          onClick={() => toggleFavorite(item.id)}
+                        >
+                          <Heart
+                            size={15}
+                            fill={favorite ? "currentColor" : "none"}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </div>
+
+                      <h3 className="treatment-card__title">{item.title}</h3>
+                      <p className="treatment-card__summary">{item.summary}</p>
+
+                      <div className="treatment-card__footer">
+                        <span className="treatment-card__duration">
+                          <Clock size={14} aria-hidden="true" />
+                          {item.duration}
+                        </span>
+                        <button
+                          type="button"
+                          className="btn btn--outline btn--sm"
+                          onClick={() => setActiveTreatmentId(item.id)}
+                        >
+                          <Eye size={14} aria-hidden="true" />
+                          {t.treatments.detailsBtn}
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>
@@ -334,6 +409,90 @@ export function TreatmentsCatalog({
             </div>
           </>
         ) : null}
+      </Modal>
+
+      <Modal
+        isOpen={comparatorOpen}
+        onClose={() => setComparatorOpen(false)}
+        title={t.treatments.comparator.title}
+        dialogClassName="modal-dialog--wide"
+        footer={
+          <>
+            {favoriteTreatments.length > 0 ? (
+              <button
+                type="button"
+                className="btn btn--outline btn--sm"
+                onClick={() => {
+                  clearFavorites();
+                  setShowFavoritesOnly(false);
+                  setComparatorOpen(false);
+                }}
+              >
+                {t.treatments.comparator.clearBtn}
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="btn btn--primary btn--sm"
+              onClick={() => setComparatorOpen(false)}
+            >
+              {t.treatments.modal.closeBtn}
+            </button>
+          </>
+        }
+      >
+        {favoriteTreatments.length < 2 ? (
+          <p className="modal-block__text">{t.treatments.comparator.emptyHint}</p>
+        ) : (
+          <div className="compare-grid">
+            {favoriteTreatments.map((item) => (
+              <article key={item.id} className="compare-card">
+                <div className="compare-card__head">
+                  <h4 className="compare-card__title">{item.title}</h4>
+                  <button
+                    type="button"
+                    className="compare-card__remove"
+                    onClick={() => toggleFavorite(item.id)}
+                    aria-label={`${t.treatments.removeFavoriteAria}: ${item.title}`}
+                    title={t.treatments.removeFavoriteAria}
+                  >
+                    <X size={14} aria-hidden="true" />
+                  </button>
+                </div>
+
+                <dl className="compare-card__list">
+                  <div className="compare-card__row">
+                    <dt>{t.treatments.comparator.areaLabel}</dt>
+                    <dd>{item.categoryLabel}</dd>
+                  </div>
+                  <div className="compare-card__row">
+                    <dt>{t.treatments.comparator.goalLabel}</dt>
+                    <dd>{item.objectiveLabel}</dd>
+                  </div>
+                  <div className="compare-card__row">
+                    <dt>{t.treatments.comparator.durationLabel}</dt>
+                    <dd>{item.duration}</dd>
+                  </div>
+                  <div className="compare-card__row compare-card__row--stack">
+                    <dt>{t.treatments.comparator.evalLabel}</dt>
+                    <dd>{item.details.requiresMedicalEval}</dd>
+                  </div>
+                </dl>
+
+                <button
+                  type="button"
+                  className="btn btn--primary btn--sm compare-card__cta"
+                  onClick={() => {
+                    setComparatorOpen(false);
+                    onRequestEvaluation(item.id);
+                  }}
+                >
+                  {t.treatments.comparator.requestBtn}
+                </button>
+              </article>
+            ))}
+          </div>
+        )}
       </Modal>
     </section>
   );

@@ -7,13 +7,16 @@ import "@/styles/base.css";
 import "@/styles/layout.css";
 import "@/styles/sections.css";
 import "@/styles/modal.css";
+import { ClinicN3Provider } from "@/context/ClinicN3Context";
 import { LanguageProvider } from "@/context/LanguageContext";
 import App from "./App";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <LanguageProvider>
-      <App />
+      <ClinicN3Provider>
+        <App />
+      </ClinicN3Provider>
     </LanguageProvider>
   </StrictMode>,
 );

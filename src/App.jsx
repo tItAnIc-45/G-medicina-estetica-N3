@@ -8,6 +8,7 @@ import { Hero } from "@/sections/Hero";
 import { MedicalStaff } from "@/sections/MedicalStaff";
 import { ProcessSteps } from "@/sections/ProcessSteps";
 import { Promotions } from "@/sections/Promotions";
+import { ServiceAdvisor } from "@/sections/ServiceAdvisor";
 import { TreatmentsCatalog } from "@/sections/TreatmentsCatalog";
 
 export function App() {
@@ -65,6 +66,7 @@ export function App() {
           onSelectObjective={setSelectedObjective}
           onRequestEvaluation={handleRequestEvaluation}
         />
+        <ServiceAdvisor onRequestEvaluation={handleRequestEvaluation} />
         <ProcessSteps />
         <Promotions onRequestEvaluation={handleRequestEvaluation} />
         <MedicalStaff />
