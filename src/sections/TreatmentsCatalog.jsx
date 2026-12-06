@@ -444,7 +444,11 @@ export function TreatmentsCatalog({
         {favoriteTreatments.length < 2 ? (
           <p className="modal-block__text">{t.treatments.comparator.emptyHint}</p>
         ) : (
-          <div className="compare-grid">
+          <>
+            <p className="compare-swipe-hint">
+              {t.treatments.comparator.swipeHint}
+            </p>
+            <div className="compare-grid">
             {favoriteTreatments.map((item) => (
               <article key={item.id} className="compare-card">
                 <div className="compare-card__head">
@@ -491,7 +495,8 @@ export function TreatmentsCatalog({
                 </button>
               </article>
             ))}
-          </div>
+            </div>
+          </>
         )}
       </Modal>
     </section>

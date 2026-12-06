@@ -108,6 +108,7 @@ export const TRANSLATIONS = {
         title: "Comparador de protocolos guardados",
         clearBtn: "Vaciar favoritos",
         emptyHint: "Guarda al menos 2 tratamientos para compararlos lado a lado.",
+        swipeHint: "Desliza horizontalmente para comparar →",
         areaLabel: "Área",
         goalLabel: "Objetivo",
         durationLabel: "Duración referencial",
@@ -410,12 +411,11 @@ export const TRANSLATIONS = {
       eyebrow: "Ecosistema Nivel 3 • Demostración Interactiva",
       title: "Portal N3: Seguimiento y Gestión",
       subtitle:
-        "Consulta el estado de tu solicitud en tiempo real local, prueba el panel simulado de recepción y revisa los recursos técnicos para un despliegue productivo.",
+        "Consulta el estado de tu solicitud en tiempo real local o prueba el panel simulado de recepción.",
       tabsAria: "Secciones del Portal N3",
       tabs: {
-        tracker: "Rastreador de Solicitud",
-        staff: "Portal Staff / Recepción (Demo)",
-        architecture: "Recursos y Costos (Cliente Real)",
+        tracker: "Mi solicitud",
+        staff: "Recepción",
       },
       statuses: {
         pending: "Pendiente de evaluación",
@@ -486,63 +486,6 @@ export const TRANSLATIONS = {
         saveNoteBtn: "Guardar nota",
         savedFeedback: "Actualizado",
         viewTrackerBtn: "Ver en rastreador",
-      },
-      architecture: {
-        bannerTitle: "Guía transparente de transición a producción:",
-        bannerBody:
-          "Comparativa entre el entorno demostrativo actual (React + almacenamiento local + EmailJS) y una arquitectura clínica real escalable. Los rangos de inversión son referenciales de proveedores externos.",
-        columns: {
-          pillar: "Pilar técnico",
-          demo: "Entorno Demo Actual (N3)",
-          production: "Cliente Real (Producción)",
-          cost: "Costo referencial mensual",
-        },
-        pillars: [
-          {
-            id: "hosting",
-            name: "Alojamiento y CDN",
-            demo: "Build estático en Vercel / Netlify con HTTPS y cabeceras HTTP básicas.",
-            production:
-              "Hosting gestionado con CDN global, WAF, certificados SSL automáticos y copias de despliegue.",
-            cost: "US$ 0 – 25 / mes",
-          },
-          {
-            id: "database",
-            name: "Base de datos clínica y agendas",
-            demo: "Persistencia local en navegador (localStorage) con datos de ejemplo.",
-            production:
-              "Base de datos PostgreSQL gestionada con respaldo diario, bloqueo de cupos en tiempo real y auditoría.",
-            cost: "US$ 25 – 75 / mes",
-          },
-          {
-            id: "auth",
-            name: "Autenticación y control de roles",
-            demo: "Acceso Staff simulado en 1 clic sin credenciales reales.",
-            production:
-              "Autenticación MFA, sesiones JWT/HTTP-only y permisos RBAC (Recepción, Médico, Dirección).",
-            cost: "US$ 0 – 35 / mes",
-          },
-          {
-            id: "messaging",
-            name: "Correo transaccional / WhatsApp API",
-            demo: "EmailJS desde cliente con plantilla pública y enlace directo a WhatsApp.",
-            production:
-              "API transaccional backend (Resend/SES) + WhatsApp Business API oficial para recordatorios automáticos.",
-            cost: "US$ 20 – 80 / mes",
-          },
-          {
-            id: "security",
-            name: "Seguridad y Ley N.° 29733 (Perú)",
-            demo: "Minimización estricta: no captura historias clínicas ni fotos médicas.",
-            production:
-              "Cifrado TLS 1.3 en tránsito y AES-256 en reposo, registro RNPDP, consentimiento informado y flujo ARCO.",
-            cost: "US$ 30 – 90 / mes",
-          },
-        ],
-        totalTitle: "Estimación mensual referencial de infraestructura en la nube:",
-        totalRange: "US$ 75 – 305 / mes aprox.",
-        totalNote:
-          "Varía según volumen de pacientes, número de sedes, envíos de WhatsApp API y almacenamiento multimedia o clínico.",
       },
     },
 
@@ -728,6 +671,7 @@ export const TRANSLATIONS = {
         title: "Saved Protocol Comparison",
         clearBtn: "Clear favorites",
         emptyHint: "Save at least 2 treatments to compare them side by side.",
+        swipeHint: "Swipe horizontally to compare →",
         areaLabel: "Area",
         goalLabel: "Goal",
         durationLabel: "Referential duration",
@@ -1267,12 +1211,11 @@ export const TRANSLATIONS = {
       eyebrow: "Level 3 Ecosystem • Interactive Demo",
       title: "Portal N3: Tracking & Management",
       subtitle:
-        "Check your local request status in real time, test the simulated reception dashboard, and review the technical resources for a live clinic deployment.",
+        "Check your local request status in real time or test the simulated reception dashboard.",
       tabsAria: "Portal N3 sections",
       tabs: {
-        tracker: "Request Tracker",
-        staff: "Staff / Reception Portal (Demo)",
-        architecture: "Resources & Costs (Live Client)",
+        tracker: "My Request",
+        staff: "Reception",
       },
       statuses: {
         pending: "Pending review",
@@ -1343,63 +1286,6 @@ export const TRANSLATIONS = {
         saveNoteBtn: "Save note",
         savedFeedback: "Updated",
         viewTrackerBtn: "View in tracker",
-      },
-      architecture: {
-        bannerTitle: "Transparent production readiness roadmap:",
-        bannerBody:
-          "Side-by-side comparison between the current Level 3 demo setup (React + local storage + EmailJS) and a scalable live clinical deployment. Monthly estimates reflect third-party cloud infrastructure.",
-        columns: {
-          pillar: "Technical pillar",
-          demo: "Current Demo Setup (N3)",
-          production: "Live Client (Production)",
-          cost: "Referential monthly cost",
-        },
-        pillars: [
-          {
-            id: "hosting",
-            name: "Hosting & CDN",
-            demo: "Static build on Vercel / Netlify with HTTPS and basic HTTP security headers.",
-            production:
-              "Managed hosting with global CDN, WAF protection, automated SSL, and atomic rollbacks.",
-            cost: "US$ 0 – 25 / mo",
-          },
-          {
-            id: "database",
-            name: "Clinical database & scheduling",
-            demo: "Browser-local persistence (localStorage) seeded with sample records.",
-            production:
-              "Managed PostgreSQL database with daily backups, real-time slot locking, and audit logs.",
-            cost: "US$ 25 – 75 / mo",
-          },
-          {
-            id: "auth",
-            name: "Authentication & role-based access",
-            demo: "One-click simulated Staff view with no live credentials.",
-            production:
-              "MFA login, HTTP-only session tokens, and strict RBAC roles (Reception, Physician, Admin).",
-            cost: "US$ 0 – 35 / mo",
-          },
-          {
-            id: "messaging",
-            name: "Transactional email / WhatsApp API",
-            demo: "Client-side EmailJS public template plus standard WhatsApp link.",
-            production:
-              "Server-side transactional email (Resend/SES) + official WhatsApp Business API reminders.",
-            cost: "US$ 20 – 80 / mo",
-          },
-          {
-            id: "security",
-            name: "Security & Law No. 29733 (Peru)",
-            demo: "Strict data minimization: no medical history or clinical photo uploads.",
-            production:
-              "TLS 1.3 in transit & AES-256 encryption at rest, RNPDP registration, consent logs, and ARCO workflow.",
-            cost: "US$ 30 – 90 / mo",
-          },
-        ],
-        totalTitle: "Estimated referential monthly cloud infrastructure:",
-        totalRange: "Approx. US$ 75 – 305 / month",
-        totalNote:
-          "Scales with patient volume, number of clinic branches, WhatsApp Business conversation volume, and encrypted record storage.",
       },
     },
 

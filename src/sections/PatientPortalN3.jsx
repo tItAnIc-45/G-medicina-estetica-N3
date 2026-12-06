@@ -6,8 +6,6 @@ import {
   ClipboardCheck,
   LockOpen,
   Search,
-  Server,
-  ShieldCheck,
   UserCheck,
 } from "lucide-react";
 import { useClinicN3 } from "@/context/useClinicN3";
@@ -155,8 +153,8 @@ function StaffRequestCard({ req, t, onUpdateStatus, onInspect }) {
 }
 
 /**
- * Sección unificada Portal N3: Rastreador de solicitudes SOL-XXXXXX,
- * Portal Staff / Recepción (Demo) y tabla comparativa de Recursos y Costos.
+ * Sección unificada Portal N3: Rastreador de solicitudes SOL-XXXXXX
+ * y Portal Staff / Recepción (Demo).
  */
 export function PatientPortalN3() {
   const { t } = useLanguage();
@@ -250,21 +248,6 @@ export function PatientPortalN3() {
             >
               <UserCheck size={15} aria-hidden="true" />
               <span>{t.portalN3.tabs.staff}</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              id="portal-tab-architecture"
-              aria-selected={activeTab === "architecture"}
-              aria-controls="portal-panel-architecture"
-              className={`portal-tab ${
-                activeTab === "architecture" ? "portal-tab--active" : ""
-              }`}
-              onClick={() => setActiveTab("architecture")}
-            >
-              <Server size={15} aria-hidden="true" />
-              <span>{t.portalN3.tabs.architecture}</span>
             </button>
           </div>
 
@@ -368,11 +351,11 @@ export function PatientPortalN3() {
                   ) : null}
 
                   <dl className="tracker-details">
-                    <div className="tracker-details__item">
+                    <div className="tracker-details__item tracker-details__item--full">
                       <dt>{t.portalN3.tracker.patientLabel}</dt>
                       <dd>{matchedRequest.fullName}</dd>
                     </div>
-                    <div className="tracker-details__item">
+                    <div className="tracker-details__item tracker-details__item--full">
                       <dt>{t.portalN3.tracker.treatmentLabel}</dt>
                       <dd>{matchedRequest.treatment}</dd>
                     </div>
@@ -518,82 +501,6 @@ export function PatientPortalN3() {
                   </div>
                 </div>
               )}
-            </div>
-          ) : null}
-
-          {activeTab === "architecture" ? (
-            <div
-              id="portal-panel-architecture"
-              role="tabpanel"
-              aria-labelledby="portal-tab-architecture"
-              className="portal-panel"
-            >
-              <div className="demo-banner" role="note">
-                <ShieldCheck
-                  size={16}
-                  style={{
-                    display: "inline",
-                    verticalAlign: "text-bottom",
-                    marginRight: "0.4rem",
-                  }}
-                  aria-hidden="true"
-                />
-                <strong>{t.portalN3.architecture.bannerTitle}</strong>{" "}
-                {t.portalN3.architecture.bannerBody}
-              </div>
-
-              <div className="arch-table-wrap">
-                <table className="arch-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">{t.portalN3.architecture.columns.pillar}</th>
-                      <th scope="col">{t.portalN3.architecture.columns.demo}</th>
-                      <th scope="col">
-                        {t.portalN3.architecture.columns.production}
-                      </th>
-                      <th scope="col">{t.portalN3.architecture.columns.cost}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {t.portalN3.architecture.pillars.map((pillar) => (
-                      <tr key={pillar.id}>
-                        <td
-                          data-label={t.portalN3.architecture.columns.pillar}
-                          className="arch-table__pillar"
-                        >
-                          {pillar.name}
-                        </td>
-                        <td data-label={t.portalN3.architecture.columns.demo}>
-                          {pillar.demo}
-                        </td>
-                        <td data-label={t.portalN3.architecture.columns.production}>
-                          {pillar.production}
-                        </td>
-                        <td
-                          data-label={t.portalN3.architecture.columns.cost}
-                          className="arch-table__cost"
-                        >
-                          <span className="badge badge--sage">{pillar.cost}</span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="arch-total">
-                <div>
-                  <strong className="arch-total__title">
-                    {t.portalN3.architecture.totalTitle}
-                  </strong>
-                  <p className="arch-total__note">
-                    {t.portalN3.architecture.totalNote}
-                  </p>
-                </div>
-                <span className="arch-total__range">
-                  {t.portalN3.architecture.totalRange}
-                </span>
-              </div>
             </div>
           ) : null}
         </div>
