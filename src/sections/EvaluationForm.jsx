@@ -136,7 +136,7 @@ function resolveFieldError(errorCode, t) {
  * Solicita únicamente datos mínimos de contacto sin recopilar información clínica sensible.
  */
 export function EvaluationForm({ preselectedTreatment, preselectionTrigger = 0 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { addRequest, focusTrackerCode } = useClinicN3();
   const todayLocalISO = getTodayLocalISO();
 
@@ -333,13 +333,17 @@ export function EvaluationForm({ preselectedTreatment, preselectionTrigger = 0 }
     const slotLabel =
       t.evaluationForm.fields.timeSlot.slots[formData.timeSlot] || formData.timeSlot;
     const combinedTimeSlot = `${formattedDate} • ${slotLabel}`;
+    const currentLang = t.navbar.ctaShort === "Request evaluation" ? "en" : "es";
 
     try {
-      const referenceCode = await enviarSolicitudEvaluacion({
-        ...formData,
-        treatment: treatmentLabel,
-        timeSlot: combinedTimeSlot,
-      });
+      const referenceCode = await enviarSolicitudEvaluacion(
+        {
+          ...formData,
+          treatment: treatmentLabel,
+          timeSlot: combinedTimeSlot,
+        },
+        currentLang
+      );
       addRequest({
         code: referenceCode,
         fullName: formData.fullName.trim(),
