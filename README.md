@@ -1,40 +1,70 @@
-# Ahri Clinic N3 — Plantilla Web Nivel 3 (Web Clínica Interactiva)
+# Ahri Clinic N3 — Plantilla Web de Medicina Estética & Láser
 
-Aplicación web comercial **Nivel 3 (Web Clínica Interactiva)** diseñada para clínicas y consultorios de **Medicina Estética**, construida con React + Vite bajo criterios *mobile-first*, accesibilidad, soporte bilingüe **Español / Inglés (`ES/EN`)**, modo claro/oscuro, barra de progreso de lectura y gestión interactiva de demostración en navegador.
+Aplicación web comercial de **Medicina Estética & Láser** construida en React + Vite con arquitectura *mobile-first*, sistema bilingüe completo (`ES / EN`), modo claro/oscuro, flujo interactivo de orientación de servicios, comparador de protocolos favoritos y portal de seguimiento de solicitudes en modo demostración.
 
-> **Aviso importante de alcance (Nivel 3 Demo):** Esta plantilla funciona en **Modo Demostración**. El formulario de evaluación envía confirmaciones por correo vía **EmailJS** y persiste solicitudes/favoritos localmente en `localStorage` del navegador (nunca confirma citas médicas reales, no sustituye el criterio de un médico colegiado ni almacena historias clínicas).
+- **Demo en vivo:** [https://ahri-clinic-n3.vercel.app](https://ahri-clinic-n3.vercel.app)
 
----
-
-## 1. Funcionalidades incluidas en Nivel 3
-
-- **Portada clínica (Navbar y Hero):** Isotipo SVG propio (`Ahri Clinic N3`), navegación de escritorio en una sola fila, menú móvil deslizable con submenú de categorías, conmutador bilingüe `ES/EN`, tema claro/oscuro y barra superior de progreso de scroll.
-- **Catálogo de Tratamientos + Favoritos y Comparador:**
-  - Buscador en tiempo real normalizado (sin distinción de tildes ni mayúsculas) y filtros combinables por categoría (`Facial`, `Corporal`, `Láser`) y objetivo estético (`Rejuvenecimiento`, `Manchas y Piel`, `Contorno`, `Depilación`).
-  - **Favoritos persistentes (`localStorage`):** Botón de corazón en cada tarjeta (escritorio y tarjeta compacta móvil `< 640px`), píldora de filtro `"Favoritos (N)"` y modal **Comparador de protocolos guardados** (habilitado al guardar 2 o más tratamientos) con preselección directa hacia `#evaluacion`.
-- **Orientador de Servicios Interactivo (No diagnóstico — `#orientador`):**
-  - Cuestionario guiado de 3 pasos con barra de progreso, navegación de retroceso/reinicio y **aviso clínico explícito de alcance orientativo no diagnóstico**.
-  - Recomienda el protocolo principal (y paquete mensual sugerido cuando aplica) con botones directos de preselección en el formulario.
-- **Tu Atención en 3 Pasos, Paquetes Referenciales, Staff Médico y FAQ / Sede:**
-  - Flujo *Antes, Durante y Después*; paquetes promocionales de ejemplo; grilla médica con encuadre calibrado y modal de perfil; acordeón de preguntas frecuentes, redes sociales, horarios y mapa embebido con capa táctil de desbloqueo.
-- **Formulario de Solicitud de Evaluación (`#evaluacion` — EmailJS + Ley N.° 29733):**
-  - Captura únicamente datos mínimos de contacto (nombre completo, celular peruano de 9 dígitos, correo, tratamiento/paquete, fecha y franja horaria dinámica: bloquea fechas pasadas y domingos; sábados solo turno mañana `09:00 – 14:00`).
-  - Excluye datos clínicos sensibles (sin historial clínico, alergias ni fotos médicas), registra el código `SOL-XXXXXX` en `ClinicN3Context` y ofrece acceso directo **"Seguir solicitud en Portal N3"**.
-- **Portal N3: Seguimiento y Gestión (`#seguimiento`):**
-  - **Pestaña 1 — Mi solicitud (Rastreador `SOL-XXXXXX`):** Buscador por código + botones rápidos de demostración (`SOL-204819` y `SOL-204905`), badge de estado (`Pendiente de evaluación`, `Confirmada`, `Reprogramación sugerida`, `Atendida`), datos de la solicitud, observación de recepción/staff y barra visual de progreso de atención en 4 etapas.
-  - **Pestaña 2 — Recepción (Portal Staff Demo):** Activación simulada en 1 clic (`Activar vista Staff (Demo)` / `Cerrar vista Staff`), indicadores KPI en vivo (Total, Pendientes, Confirmadas) y edición inmediata de estado y nota administrativa (`staffNote`) reflejada al instante en **Mi solicitud**.
-- **Soporte bilingüe integral `ES / EN`:** Traducción completa de toda la interfaz, catálogo, orientador, portal N3, modales legales y pie de página mediante `LanguageContext`.
-- **Cabeceras de seguridad HTTP:** `vercel.json` configurado con `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` y `Referrer-Policy: strict-origin-when-cross-origin`.
+> **Aviso de alcance (Modo Demostración):** Esta aplicación envía notificaciones de confirmación por correo mediante **EmailJS** y persiste favoritos y códigos `SOL-XXXXXX` localmente en `localStorage` del navegador. No reemplaza la evaluación presencial de un médico colegiado, no almacena historias clínicas ni confirma citas médicas reales.
 
 ---
 
-## 2. Requisitos, variables de entorno y comandos
+## Stack tecnológico
 
-- **Requisitos:** Node.js `>= 18` y `npm`.
+- **UI y estado:** React `18.3` (`react`, `react-dom`) con Context API (`LanguageContext`, `ClinicN3Context`)
+- **Empaquetado y desarrollo:** Vite `6.0` (`@vitejs/plugin-react`)
+- **Estilos:** CSS modular con design tokens en `src/styles/variables.css` (tema claro/oscuro, cero colores hexadecimales hardcodeados fuera de `variables.css`)
+- **Tipografía:** `@fontsource-variable/dm-sans` y `@fontsource-variable/playfair-display`
+- **Íconos y mensajería:** `lucide-react` y `@emailjs/browser`
+- **Calidad de código:** ESLint `9` (`eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`)
 
-### Variables de entorno (`.env.example`)
+---
 
-Copia `.env.example` a `.env` (ignorado por Git en `.gitignore`) y completa tus credenciales públicas de EmailJS:
+## Funcionalidades principales
+
+- **Catálogo interactivo de tratamientos (`#tratamientos`):** Buscador en tiempo real normalizado (sin distinción de tildes ni mayúsculas) combinado con filtros por categoría clínica (`Facial`, `Corporal`, `Láser`), objetivo estético y modal de detalle.
+- **Favoritos y Carrusel Comparador:** Guardado persistente en `localStorage` con filtro `"Favoritos (N)"` y modal comparador lado a lado en escritorio o carrusel horizontal `scroll-snap` en móvil (`< 640px`).
+- **Test Orientador de Servicios (`#orientador`):** Flujo guiado de 3 pasos con barra de progreso y aviso clínico explícito de carácter orientativo no diagnóstico; recomienda protocolo y paquete sugerido con preselección directa al formulario.
+- **Solicitud de evaluación con fechas y horarios dinámicos (`#evaluacion`):** Validación en hora local (bloquea fechas pasadas y domingos; sábados habilita únicamente turno mañana `09:00 – 14:00`), minimización de datos (Ley N.° 29733), envío por EmailJS con código `SOL-XXXXXX` y botón directo para seguir la solicitud en el Portal N3.
+- **Portal N3 — Seguimiento y Gestión (`#seguimiento`):**
+  - **Mi solicitud:** Rastreador por código `SOL-XXXXXX` con botones rápidos (`SOL-204819`, `SOL-204905`), badge de estado, observación de recepción y barra visual de progreso en 4 etapas.
+  - **Recepción (Demo):** Acceso simulado en un clic, tarjetas KPI interactivas para filtrar (`Total solicitudes`, `Pendientes`, `Confirmadas`), actualización inmediata de estado, notas clínicas/administrativas y eliminación de solicitudes.
+- **Experiencia clínica y navegación:** Barra superior de progreso de lectura, capa de desbloqueo táctil en el mapa de sede (`#faq`), Libro de Reclamaciones Virtual (Demo), Política de Privacidad (Demo), botón flotante de WhatsApp, tema claro/oscuro y conmutador bilingüe `ES / EN`.
+
+---
+
+## Estructura del proyecto
+
+```text
+G--medicina-estetica-N3/
+├── public/
+│   ├── img/                       # Fotografías de portada, tratamientos y staff médico (13 .jpg)
+│   └── favicon.svg
+├── src/
+│   ├── components/                # BrandMark, FloatingWhatsApp, Footer, Modal, Navbar, SocialLinks
+│   ├── context/                   # ClinicN3Context, LanguageContext y hooks useClinicN3 / useLanguage
+│   ├── data/                      # faq.js, siteConfig.js, staff.js, translations.js, treatments.js
+│   ├── sections/                  # Hero, TreatmentsCatalog, ServiceAdvisor, ProcessSteps,
+│   │                              # Promotions, MedicalStaff, FaqLocation, EvaluationForm, PatientPortalN3
+│   ├── services/
+│   │   └── emailService.js        # Integración cliente con @emailjs/browser
+│   ├── styles/                    # variables.css, base.css, layout.css, modal.css, sections.css
+│   ├── App.jsx
+│   └── main.jsx
+├── .env.example                   # Plantilla de variables públicas de EmailJS
+├── eslint.config.js
+├── index.html
+├── package.json
+├── vercel.json                    # Cabeceras HTTP de seguridad
+└── vite.config.js
+```
+
+---
+
+## Requisitos y variables de entorno
+
+- **Node.js** `>= 18` y **npm**
+
+Copia `.env.example` a `.env` (ignorado por Git en `.gitignore`) y define tus credenciales públicas de EmailJS:
 
 ```env
 VITE_EMAILJS_SERVICE_ID=tu_service_id
@@ -42,21 +72,23 @@ VITE_EMAILJS_TEMPLATE_ID=tu_template_id
 VITE_EMAILJS_PUBLIC_KEY=tu_public_key
 ```
 
-> Nunca subas tu archivo `.env` al repositorio ni incluyas credenciales privadas o claves secretas en el código cliente.
+> **Seguridad:** `.env` nunca debe subirse al repositorio ni incluir claves privadas o secretos de servidor en el código cliente.
 
-### Comandos exactos
+---
+
+## Comandos
 
 ```bash
-# Instalar dependencias
+# Instalar dependencias de forma reproducible
 npm ci
 
-# Iniciar entorno de desarrollo local
+# Iniciar servidor de desarrollo local
 npm run dev
 
-# Verificar calidad de código con ESLint (0 errores y 0 advertencias)
+# Validar código con ESLint (0 errores y 0 advertencias)
 npm run lint
 
-# Generar compilación de producción en dist/
+# Generar build de producción en dist/
 npm run build
 
 # Previsualizar localmente la compilación generada
@@ -65,41 +97,8 @@ npm run preview
 
 ---
 
-## 3. Consideraciones de Arquitectura y Costos Referenciales para Cliente Real
+## Despliegue en Vercel
 
-Cuando una clínica real pasa de esta demostración interactiva (**Nivel 3 Demo**) a una **implementación en producción**, se recomienda cubrir los siguientes **5 pilares técnicos** (los costos corresponden a rangos mensuales referenciales de servicios en la nube de terceros):
-
-| Pilar técnico | Entorno Demo Actual (Nivel 3) | Implementación en Producción (Cliente Real) | Rango referencial mensual |
-|---|---|---|---|
-| **Alojamiento y CDN** | Build estático en Vercel / Netlify con HTTPS y cabeceras HTTP básicas (`vercel.json`). | Hosting gestionado con CDN global, WAF, certificados SSL automáticos y despliegues con rollback. | `US$ 0 – 25 / mes` |
-| **Base de datos clínica y agendas** | Persistencia local en navegador (`localStorage`) precargada con solicitudes de ejemplo (`SOL-204819`, `SOL-204905`). | Base de datos PostgreSQL gestionada con respaldos automáticos diarios, bloqueo real de horarios y auditoría. | `US$ 25 – 75 / mes` |
-| **Autenticación y control de roles** | Vista Staff simulada en 1 clic sin credenciales reales ni base de usuarios. | Autenticación multifactor (MFA), sesiones seguras HTTP-only y roles RBAC (*Recepción*, *Médico*, *Dirección*). | `US$ 0 – 35 / mes` |
-| **Correo transaccional / WhatsApp API** | Envío desde cliente con EmailJS (plantilla pública) y enlace directo a WhatsApp Web. | Backend transaccional (Resend / Amazon SES) + WhatsApp Business API oficial para confirmaciones y recordatorios. | `US$ 20 – 80 / mes` |
-| **Seguridad y Ley N.° 29733 (Perú)** | Principio de minimización estricto: el formulario no recopila historias clínicas ni fotos médicas. | Cifrado TLS 1.3 en tránsito y AES-256 en reposo, registro ante el RNPDP, consentimiento informado y gestión de derechos ARCO. | `US$ 30 – 90 / mes` |
-
-- **Inversión referencial total en infraestructura en la nube:** aproximadamente **`US$ 75 – 305 / mes`** según volumen mensual de pacientes, número de sedes, mensajería por WhatsApp Business API y almacenamiento clínico cifrado.
-- En caso de migrar `src/services/emailService.js` a un endpoint backend autenticado, debe mantenerse la validación mínima en formulario público y reservar el historial clínico únicamente para sesiones médicas cifradas bajo la **Ley N.° 29733**.
-
----
-
-## 4. Guía rápida de personalización
-
-| Qué deseas cambiar | Archivo a editar |
-|---|---|
-| Marca, datos de contacto, horarios, enlaces de navegación y redes sociales | `src/data/siteConfig.js` |
-| Traducciones completas `es` / `en` (catálogo, orientador, portal N3 y legales) | `src/data/translations.js` |
-| Tratamientos, categorías, objetivos y paquetes promocionales | `src/data/treatments.js` |
-| Staff médico (nombres, especialidades, CMP y perfiles) | `src/data/staff.js` |
-| Preguntas frecuentes (FAQ) | `src/data/faq.js` |
-| Estado compartido N3 (favoritos y solicitudes `localStorage`) | `src/context/ClinicN3Context.jsx` |
-| Servicio de envío EmailJS y parámetros de plantilla | `src/services/emailService.js` |
-| Paleta de colores (modo claro y oscuro) y tipografías | `src/styles/variables.css` |
-| Logo e isotipo de pestaña | `public/favicon.svg` |
-| Imágenes editoriales y fotos reales | Carpeta `public/img/` |
-
-### Datos de ejemplo a reemplazar antes de publicar
-
-- **Marca, teléfono, correo, sede, mapa y redes sociales:** `src/data/siteConfig.js` y `src/data/translations.js`.
-- **Médicos y registros CMP (`CMP 00000`):** `src/data/staff.js`.
-- **Tarifas promocionales referenciales (`S/ 320`, `S/ 450`, `S/ 890`):** `src/data/treatments.js`.
-- **Razón social, RUC y correo ARCO para Política de Privacidad y Libro de Reclamaciones:** `src/data/siteConfig.js` y `src/data/translations.js`.
+1. Importa el repositorio en **Vercel** manteniendo **Vite** como framework preset (`npm run build` y directorio de salida `dist`).
+2. Configura las variables `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` y `VITE_EMAILJS_PUBLIC_KEY` en **Project Settings → Environment Variables**.
+3. El archivo `vercel.json` aplica automáticamente las cabeceras de seguridad `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` y `Referrer-Policy: strict-origin-when-cross-origin` en todas las rutas (`/(.*)`).
