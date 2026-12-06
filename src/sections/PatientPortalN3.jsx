@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   LockOpen,
   Search,
+  Trash2,
   UserCheck,
 } from "lucide-react";
 import { useClinicN3 } from "@/context/useClinicN3";
@@ -40,7 +41,7 @@ function resolveDisplayNote(req, t) {
   return req.staffNote || "";
 }
 
-function StaffRequestCard({ req, t, onUpdateStatus, onInspect }) {
+function StaffRequestCard({ req, t, onUpdateStatus, onInspect, onRemove }) {
   const resolvedInitialNote = resolveDisplayNote(req, t);
   const [noteDraft, setNoteDraft] = useState(resolvedInitialNote);
   const [isDirty, setIsDirty] = useState(false);
@@ -145,6 +146,16 @@ function StaffRequestCard({ req, t, onUpdateStatus, onInspect }) {
                 t.portalN3.staff.saveNoteBtn
               )}
             </button>
+            <button
+              type="button"
+              className="btn btn--outline btn--sm staff-req-card__delete-btn"
+              onClick={() => onRemove(req.code)}
+              aria-label={`${t.portalN3.staff.deleteAria}: ${req.code}`}
+              title={t.portalN3.staff.deleteBtn}
+            >
+              <Trash2 size={14} aria-hidden="true" />
+              <span>{t.portalN3.staff.deleteBtn}</span>
+            </button>
           </div>
         </div>
       </form>
@@ -158,12 +169,14 @@ function StaffRequestCard({ req, t, onUpdateStatus, onInspect }) {
  */
 export function PatientPortalN3() {
   const { t } = useLanguage();
-  const { requests, updateRequestStatus, trackedFocus } = useClinicN3();
+  const { requests, updateRequestStatus, removeRequest, trackedFocus } =
+    useClinicN3();
 
   const [activeTab, setActiveTab] = useState("tracker");
   const [searchInput, setSearchInput] = useState("SOL-204819");
   const [searchedCode, setSearchedCode] = useState("SOL-204819");
   const [staffUnlocked, setStaffUnlocked] = useState(false);
+  const [staffFilter, setStaffFilter] = useState("all");
 
   useEffect(() => {
     if (!trackedFocus.trigger || !trackedFocus.code) return;
@@ -201,6 +214,11 @@ export function PatientPortalN3() {
   const totalCount = requests.length;
   const pendingCount = requests.filter((r) => r.status === "pending").length;
   const confirmedCount = requests.filter((r) => r.status === "confirmed").length;
+  const filteredRequests = requests.filter((item) => {
+    if (staffFilter === "pending") return item.status === "pending";
+    if (staffFilter === "confirmed") return item.status === "confirmed";
+    return true;
+  });
 
   return (
     <section id="seguimiento" className="section section--sand">
@@ -467,38 +485,83 @@ export function PatientPortalN3() {
                     </button>
                   </div>
 
-                  <div className="staff-kpis">
-                    <div className="staff-kpi">
+                  <div
+                    className="staff-kpis"
+                    role="group"
+                    aria-label={t.portalN3.staff.filterAria}
+                  >
+                    <button
+                      type="button"
+                      className={`staff-kpi ${
+                        staffFilter === "all" ? "staff-kpi--active" : ""
+                      }`}
+                      aria-pressed={staffFilter === "all"}
+                      onClick={() => setStaffFilter("all")}
+                    >
                       <span className="staff-kpi__value">{totalCount}</span>
                       <span className="staff-kpi__label">
                         {t.portalN3.staff.kpis.total}
                       </span>
-                    </div>
-                    <div className="staff-kpi">
+                    </button>
+                    <button
+                      type="button"
+                      className={`staff-kpi ${
+                        staffFilter === "pending" ? "staff-kpi--active" : ""
+                      }`}
+                      aria-pressed={staffFilter === "pending"}
+                      onClick={() => setStaffFilter("pending")}
+                    >
                       <span className="staff-kpi__value">{pendingCount}</span>
                       <span className="staff-kpi__label">
                         {t.portalN3.staff.kpis.pending}
                       </span>
-                    </div>
-                    <div className="staff-kpi">
+                    </button>
+                    <button
+                      type="button"
+                      className={`staff-kpi ${
+                        staffFilter === "confirmed" ? "staff-kpi--active" : ""
+                      }`}
+                      aria-pressed={staffFilter === "confirmed"}
+                      onClick={() => setStaffFilter("confirmed")}
+                    >
                       <span className="staff-kpi__value">{confirmedCount}</span>
                       <span className="staff-kpi__label">
                         {t.portalN3.staff.kpis.confirmed}
                       </span>
-                    </div>
+                    </button>
                   </div>
 
-                  <div className="staff-req-list">
-                    {requests.map((req) => (
-                      <StaffRequestCard
-                        key={req.code}
-                        req={req}
-                        t={t}
-                        onUpdateStatus={updateRequestStatus}
-                        onInspect={handleInspectFromStaff}
-                      />
-                    ))}
-                  </div>
+                  {filteredRequests.length === 0 ? (
+                    <div className="empty-state">
+                      <p>
+                        {requests.length === 0
+                          ? t.portalN3.staff.emptyAll
+                          : t.portalN3.staff.emptyByFilter}
+                      </p>
+                      {staffFilter !== "all" ? (
+                        <button
+                          type="button"
+                          className="btn btn--outline btn--sm"
+                          onClick={() => setStaffFilter("all")}
+                        >
+                          {t.portalN3.staff.showAllBtn}
+                        </button>
+                      ) : null}
+                    </div>
+                  ) : (
+                    <div className="staff-req-list">
+                      {filteredRequests.map((req) => (
+                        <StaffRequestCard
+                          key={req.code}
+                          req={req}
+                          t={t}
+                          onUpdateStatus={updateRequestStatus}
+                          onInspect={handleInspectFromStaff}
+                          onRemove={removeRequest}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>

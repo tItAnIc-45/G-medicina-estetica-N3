@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Clock, Eye, Heart, Scale, Search, Sparkles, X } from "lucide-react";
 import { Modal } from "@/components/Modal";
 import { useClinicN3 } from "@/context/useClinicN3";
@@ -50,6 +50,20 @@ export function TreatmentsCatalog({
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [activeTreatmentId, setActiveTreatmentId] = useState(null);
   const [comparatorOpen, setComparatorOpen] = useState(false);
+  const compareGridRef = useRef(null);
+
+  useEffect(() => {
+    if (!comparatorOpen) return;
+    if (compareGridRef.current) {
+      compareGridRef.current.scrollLeft = 0;
+    }
+    const rafId = window.requestAnimationFrame(() => {
+      if (compareGridRef.current) {
+        compareGridRef.current.scrollLeft = 0;
+      }
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [comparatorOpen]);
 
   const hideSearchIcon = isSearchFocused || searchQuery.length > 0;
   const normalizedQuery = normalizeText(searchQuery);
@@ -448,7 +462,7 @@ export function TreatmentsCatalog({
             <p className="compare-swipe-hint">
               {t.treatments.comparator.swipeHint}
             </p>
-            <div className="compare-grid">
+            <div ref={compareGridRef} className="compare-grid">
             {favoriteTreatments.map((item) => (
               <article key={item.id} className="compare-card">
                 <div className="compare-card__head">

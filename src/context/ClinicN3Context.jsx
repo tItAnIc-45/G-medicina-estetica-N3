@@ -49,7 +49,7 @@ function loadRequests() {
     const raw = window.localStorage.getItem(REQUESTS_STORAGE_KEY);
     if (!raw) return INITIAL_SAMPLE_REQUESTS;
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
+    if (Array.isArray(parsed)) {
       return parsed;
     }
     return INITIAL_SAMPLE_REQUESTS;
@@ -137,6 +137,11 @@ export function ClinicN3Provider({ children }) {
     setTrackedFocus({ code: normalized, trigger: Date.now() });
   }, []);
 
+  const removeRequest = useCallback((code) => {
+    if (!code) return;
+    setRequests((prev) => prev.filter((item) => item.code !== code));
+  }, []);
+
   return (
     <ClinicN3Context.Provider
       value={{
@@ -147,6 +152,7 @@ export function ClinicN3Provider({ children }) {
         requests,
         addRequest,
         updateRequestStatus,
+        removeRequest,
         trackedFocus,
         focusTrackerCode,
       }}
