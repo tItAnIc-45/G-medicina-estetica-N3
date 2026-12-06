@@ -4,7 +4,7 @@
  */
 export const SITE_CONFIG = {
   brand: {
-    name: "Ahri Clinic N3",
+    name: "Ahri Clinic",
     shortName: "Ahri Clinic",
     tagline: "Medicina Estética & Láser",
     demoBadge: "Plantilla Demo • Nivel 3 Personalizable",

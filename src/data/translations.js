@@ -1,11 +1,11 @@
 /**
- * Diccionario centralizado bilingüe (es / en) para Ahri Clinic N3 (Nivel 3).
+ * Diccionario centralizado bilingüe (es / en) para Ahri Clinic (Nivel 3).
  * Redacción clínica natural y profesional para medicina estética.
  */
 export const TRANSLATIONS = {
   es: {
     brand: {
-      name: "Ahri Clinic N3",
+      name: "Ahri Clinic",
       shortName: "Ahri Clinic",
       tagline: "Medicina Estética & Láser",
       demoBadge: "Plantilla Demo • Nivel 3 Personalizable",
@@ -557,7 +557,7 @@ export const TRANSLATIONS = {
         { label: "Portal N3: Seguimiento", href: "#seguimiento" },
       ],
       bottomTitle:
-        "Ahri Clinic N3 — Plantilla comercial Nivel 3 (Web Clínica Interactiva).",
+        "Ahri Clinic — Plantilla comercial Nivel 3 (Web Clínica Interactiva).",
       bottomNote:
         "Nota: No almacena historias clínicas ni confirma citas automáticamente.",
     },
@@ -574,7 +574,7 @@ export const TRANSLATIONS = {
 
   en: {
     brand: {
-      name: "Ahri Clinic N3",
+      name: "Ahri Clinic",
       shortName: "Ahri Clinic",
       tagline: "Aesthetic Medicine & Laser",
       demoBadge: "Demo Template • Level 3 Customizable",
@@ -1363,7 +1363,7 @@ export const TRANSLATIONS = {
         { label: "Portal N3: Tracking", href: "#seguimiento" },
       ],
       bottomTitle:
-        "Ahri Clinic N3 — Level 3 Commercial Template (Interactive Clinical Web).",
+        "Ahri Clinic — Level 3 Commercial Template (Interactive Clinical Web).",
       bottomNote:
         "Note: Does not store clinical histories or automatically confirm appointments.",
     },
